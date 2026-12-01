@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WholesaleFlow: wholesale tier pricing for Shopify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#eceef2;--ink:#12151c;--orange:#ff5a1f;--grey:#5b6270;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.65 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+nav{position:fixed;top:14px;left:clamp(10px,2.5vw,36px);right:clamp(10px,2.5vw,36px);z-index:6;display:flex;justify-content:space-between;align-items:center;background:var(--white);border-radius:99px;padding:10px 12px 10px 26px;box-shadow:0 10px 30px rgba(18,21,28,.08)}
+nav strong{font-weight:800;font-size:18px;letter-spacing:-.03em}
+nav a{background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:8px 22px;font-weight:600;font-size:14px}
+.track{height:500vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.say{position:absolute;left:clamp(16px,4vw,56px);top:19vh;max-width:min(500px,36vw);text-shadow:0 0 18px #eceef2,0 0 6px #eceef2}
+.say h1{font-size:clamp(34px,4.4vw,66px);line-height:1.06;font-weight:800;letter-spacing:-.045em}
+.say p{margin-top:16px;color:var(--grey);max-width:36ch}
+.quote{position:absolute;left:clamp(16px,4vw,56px);bottom:5vh;width:min(440px,calc(100% - 32px));background:var(--white);border-radius:22px;padding:20px 24px;box-shadow:0 24px 50px rgba(18,21,28,.12)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.unit{font-size:clamp(38px,4.6vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.top p{text-align:right;color:var(--grey);font-size:14px}
+.top p b{display:block;color:var(--ink);font-size:18px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:16px;list-style:none}
+.steps li{border-radius:12px;background:var(--ground);padding:8px 10px;font-size:12px;color:var(--grey);transition:background .3s,color .3s}
+.steps li b{display:block;font-size:14px;color:var(--ink);transition:color .3s}
+.steps li.on{background:var(--orange);color:#fff}
+.steps li.on b{color:#fff}
+section.flat{padding:clamp(70px,12vh,130px) clamp(16px,4vw,56px)}
+.white{background:var(--white)}
+h2{font-size:clamp(34px,5vw,72px);line-height:1.06;font-weight:800;letter-spacing:-.045em;max-width:17ch}
+ol{list-style:none;margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:62px 36px 0 0}
+ol li::before{content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800;z-index:1}
+ol li::after{content:"";position:absolute;top:20px;left:42px;right:0;height:2px;background:#dfe2e8}
+ol li:last-child::after{display:none}
+ol h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+ol p{color:var(--grey)}
+.also{margin-top:56px;max-width:66ch;font-size:18px}
+table{width:100%;border-collapse:separate;border-spacing:0 12px;margin-top:34px;text-align:left}
+th,td{background:var(--white);padding:26px 24px;vertical-align:middle}
+th{border-radius:20px 0 0 20px;font-size:22px;font-weight:800;width:20%}
+td:last-child{border-radius:0 20px 20px 0;color:var(--grey)}
+td.price{font-size:34px;font-weight:800;letter-spacing:-.04em;width:22%;white-space:nowrap}
+td.price small{font-size:13px;font-weight:400;letter-spacing:0;margin-left:6px;color:var(--grey)}
+footer{padding:20px clamp(16px,4vw,56px) 60px;color:var(--grey);font-size:14px}
+@media (max-width:820px){
+ .say{top:13vh;max-width:none;right:16px}
+ .say h1{font-size:30px}
+ .say p{font-size:13px;margin-top:8px}
+ .quote{left:10px;bottom:10px;width:calc(100% - 20px);padding:14px 16px}
+ .steps li{font-size:11px}
+ ol{grid-template-columns:1fr;gap:34px}
+ ol li::after{display:none}
+ tr{display:block;background:var(--white);border-radius:20px;margin-bottom:12px;padding:16px 4px}
+ th,td,td.price{display:block;width:auto;padding:4px 18px;border-radius:0}
+}
+</style>
+</head>
+<body>
+<nav><strong>WholesaleFlow</strong><a href="#pricing">Pricing</a></nav>
+
+<div class="track" id="track">
+  <div class="stick">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="say" aria-live="polite">
+      <h1 id="h">Wholesale pricing that loads itself</h1>
+      <p id="p">Scroll to load a demo order and watch the unit price drop.</p>
+    </div>
+    <div class="quote">
+      <div class="top">
+        <div class="unit" id="price">$42.00</div>
+        <p><b id="sum">$42</b><span id="qty">1</span> <span id="unitword">tray</span></p>
+      </div>
+      <ul class="steps" aria-label="Price tiers">
+        <li id="t0" class="on"><b>Retail</b>1 to 9</li>
+        <li id="t1"><b>20% off</b>10 to 49</li>
+        <li id="t2"><b>35% off</b>50 and up</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="flat white">
+  <h2>Sell wholesale from the Shopify store you already have</h2>
+  <ol>
+    <li><h3>A buyer applies</h3><p>Businesses fill in a wholesale sign-up form on your store.</p></li>
+    <li><h3>You approve</h3><p>One click in the queue tags the customer as a wholesale buyer.</p></li>
+    <li><h3>Their prices change</h3><p>Approved buyers get volume tiers, applied at checkout by Shopify Functions.</p></li>
+  </ol>
+  <p class="also">Also included: a quick order table for reordering many products at once, and a minimum order amount you set yourself. Shopify Plus is not required.</p>
+</section>
+
+<section class="flat" id="pricing">
+  <h2>Pricing, with a 14-day free trial</h2>
+  <table>
+    <tr><th scope="row">Starter</th><td class="price">$49<small>a month</small></td><td>Up to 50 wholesale buyers, three volume pricing rules, quick order table.</td></tr>
+    <tr><th scope="row">Growth</th><td class="price">$99<small>a month</small></td><td>Unlimited wholesale accounts, approval queue, automatic customer tagging, minimum order rules.</td></tr>
+    <tr><th scope="row">Scale</th><td class="price">$199<small>a month</small></td><td>Everything in Growth, unlimited custom price lists, portal setup done for you.</td></tr>
+  </table>
+</section>
+<footer>WholesaleFlow is not yet listed on the Shopify App Store. Products and prices in the demo are made up.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAXQ=60, RETAIL=42;
+const COPY=[
+ ['Wholesale pricing that loads itself','Scroll to load a demo order and watch the unit price drop.'],
+ ['Ten trays: 20% off','An approved buyer pays $33.60 each instead of $42.00.'],
+ ['Fifty trays: 35% off','Now $27.30 each, worked out at checkout.']
+];
+
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#eceef2');
+const cam=new THREE.OrthographicCamera(-10,10,10,-10,.1,200);
+scene.add(new THREE.HemisphereLight('#ffffff','#b9c0cc',2.1));
+const sun=new THREE.DirectionalLight('#fff6ea',1.7);
+sun.position.set(-8,18,10); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=5;
+Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20}); scene.add(sun);
+
+const M={};
+const mat=c=>M[c]||(M[c]=new THREE.MeshStandardMaterial({color:c,roughness:.75}));
+const mesh=(g,c,x,y,z,p=scene)=>{const o=new THREE.Mesh(g,mat(c));o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(w,h,d,c,x,y,z,p=scene,r=.06)=>mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2.2,h/2.2,d/2.2)),c,x,y,z,p);
+const wheel=(x,y,z,r,p)=>{const w=mesh(new THREE.CylinderGeometry(r,r,.34,28),'#12151c',x,y,z,p);w.rotation.x=Math.PI/2;
+  const hub=mesh(new THREE.CylinderGeometry(r*.4,r*.4,.37,20),'#d7dbe2',x,y,z,p);hub.rotation.x=Math.PI/2};
+
+const floor=mesh(new THREE.PlaneGeometry(200,200),'#eceef2',0,0,0); floor.rotation.x=-Math.PI/2; floor.castShadow=false;
+box(19,.12,15,'#ffffff',0,.04,0,scene,.05);
+// lane markings
+[[0,4.9,11,.12],[0,-4.2,11,.12]].forEach(([x,z,w,d])=>box(w,.03,d,'#ff5a1f',x,.12,z));
+// racks along the back
+function rack(x,z){
+  const g=new THREE.Group(); g.position.set(x,.1,z); scene.add(g);
+  [-1.9,1.9].forEach(px=>[-.55,.55].forEach(pz=>box(.14,4,.14,'#3a4150',px,2,pz,g)));
+  [.55,1.9,3.25].forEach((y,l)=>{box(4,.12,1.25,'#ff5a1f',0,y,0,g);
+    for(let i=0;i<4;i++){if((i+l+Math.round(x))%5===0)continue;const s=.62+((i*3+l)%3)*.12;box(.8,s,.85,(i+l)%3?'#d9a566':'#c58f4f',-1.35+i*.9,y+.07+s/2,0,g)}});
+}
+rack(-6.4,-6.2); rack(-1.8,-6.2); rack(2.8,-6.2);
+// dock office
+box(4.2,3,2.6,'#ffffff',7,1.6,-5.6,scene,.18); box(4.4,.3,2.8,'#ff5a1f',7,3.2,-5.6);
+box(1.5,2,.1,'#3a4150',6.2,1.1,-4.28); box(1.2,.9,.1,'#9fd0ff',8,1.8,-4.28);
+// truck
+const truck=new THREE.Group(); scene.add(truck);
+box(4.4,2.2,2.3,'#ffffff',-.7,1.95,0,truck,.2); box(4.4,.28,2.34,'#ff5a1f',-.7,1.35,0,truck);
+box(1.7,1.75,2.2,'#ff5a1f',2.5,1.55,0,truck,.35); box(.1,.75,1.8,'#9fd0ff',3.36,1.9,0,truck); box(.8,.7,2.24,'#9fd0ff',2.75,1.95,0,truck);
+box(6.4,.25,1.8,'#12151c',.3,.72,0,truck);
+[-2.2,-1,2.5].forEach(x=>[-1.05,1.05].forEach(z=>wheel(x,.55,z,.5,truck)));
+// forklift
+const lift=new THREE.Group(); scene.add(lift);
+box(1.7,.8,1.2,'#ffb22e',-.3,.78,0,lift,.2); box(.5,.9,1.15,'#12151c',-1.1,.9,0,lift,.2);
+[-.7,.2].forEach(x=>[-.52,.52].forEach(z=>box(.08,1.3,.08,'#12151c',x,1.8,z,lift)));
+box(1.1,.1,1.2,'#12151c',-.25,2.48,0,lift);
+[-.35,.35].forEach(z=>box(.12,2.4,.12,'#3a4150',.72,1.6,z,lift));
+const forks=new THREE.Group(); lift.add(forks);
+[-.3,.3].forEach(z=>box(1.2,.08,.18,'#3a4150',1.35,.35,z,forks));
+const carried=box(.85,.7,.9,'#d9a566',1.4,.78,0,forks); box(.86,.02,.18,'#a97635',1.4,1.14,0,forks);
+[-.85,.4].forEach(x=>[-.62,.62].forEach(z=>wheel(x,.42,z,.36,lift)));
+// pallet and the order
+const PX=1.4,PZ=.4;
+for(let i=0;i<4;i++) box(5,.14,.62,'#c58f4f',PX,.55,PZ-1.35+i*.9);
+[-2.2,0,2.2].forEach(x=>[-1.35,0,1.35].forEach(z=>box(.45,.36,.6,'#a97635',PX+x,.3,PZ+z)));
+const crates=[];
+for(let n=0;n<MAXQ;n++){
+  const layer=Math.floor(n/12),i=n%12,col=i%4,row=Math.floor(i/4);
+  const g=new THREE.Group(); scene.add(g);
+  const special=n===9||n===49;
+  box(1.14,.8,1.02,special?'#ff5a1f':(n%3?'#d9a566':'#cf9857'),0,0,0,g,.05);
+  box(.22,.02,1.0,special?'#ffffff':'#a97635',0,.405,0,g);
+  box(.5,.3,.02,'#ffffff',0,-.04,.52,g);
+  crates.push({g,home:new THREE.Vector3(PX+(col-1.5)*1.19,1.03+layer*.82,PZ+(row-1)*1.08),k:0});
+}
+
+let target=0,cur=0,tier=-1,last=performance.now(),t0=0,wide=true;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function onScroll(){const r=$('track').getBoundingClientRect();target=clamp(-r.top/(r.height-innerHeight))}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(reduced) cur=target=1;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);wide=w>=820;
+  const span=wide?17.5:30, a=w/h;
+  const vh=wide?Math.max(span,24/a*1.0):span;
+  cam.top=vh/2;cam.bottom=-vh/2;cam.left=-vh*a/2;cam.right=vh*a/2;
+  if(wide) cam.setViewOffset(w,h,-w*.2,-h*.03,w,h); else cam.setViewOffset(w,h,0,-h*.02,w,h);
+  cam.updateProjectionMatrix()}
+addEventListener('resize',resize); resize();
+
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now; if(!reduced) t0+=dt;
+  if(!reduced) cur+=(target-cur)*Math.min(1,dt*7);
+  const load=clamp(cur/.8), q=1+Math.floor(load*(MAXQ-1)+1e-6);
+  crates.forEach((c,n)=>{
+    const want=n<q?1:0; c.k=reduced?want:clamp(c.k+(want?dt*3:-dt*4));
+    const e=1-Math.pow(1-c.k,3);
+    c.g.visible=c.k>0; c.g.position.set(c.home.x,c.home.y+(1-e)*4.5,c.home.z);
+  });
+  // forklift shuttles while loading, truck pulls in at the end
+  const go=load<1?(Math.sin(t0*1.4)+1)/2:0;
+  lift.position.set(-5.6+go*1.7,0,1.6); forks.position.y=load<1?go*1.1:0; carried.visible=load<1;
+  const arrive=1-Math.pow(1-clamp((cur-.74)/.24),3);
+  truck.visible=arrive>.001; truck.position.set(-30+arrive*29.4,0,5.2);
+  const t=q>=50?2:q>=10?1:0, unit=RETAIL*[1,.8,.65][t];
+  if(t!==tier){tier=t;$('h').textContent=COPY[t][0];$('p').textContent=COPY[t][1];
+    for(let i=0;i<3;i++)$('t'+i).classList.toggle('on',i===t)}
+  $('price').textContent='$'+unit.toFixed(2); $('qty').textContent=q; $('unitword').textContent=q===1?'tray':'trays';
+  $('sum').textContent='$'+(unit*q).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const a=Math.PI/4+(cur-.5)*.34;
+  cam.position.set(Math.sin(a)*30,24,Math.cos(a)*30); cam.lookAt(0,1.2,0);
+  renderer.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

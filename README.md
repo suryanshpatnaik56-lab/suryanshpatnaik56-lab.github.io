@@ -16,6 +16,8 @@ Insurance claim packets are read with offline OCR, cross-checked, screened for d
 
 ## CartBoost: slide cart for Shopify
 
+[Open the live page](https://suryanshpatnaik56-lab.github.io/live/cartboost.html)
+
 ![CartBoost: slide cart for Shopify](media/cartboost.jpg)
 
 Slide-out cart with a reward progress bar, one-click upsells and automatic discounts through Shopify Functions. Not yet listed on the Shopify App Store.
@@ -25,6 +27,8 @@ Slide-out cart with a reward progress bar, one-click upsells and automatic disco
 [Watch the demo video](media/cartboost-demo.mp4)
 
 ## WholesaleFlow: wholesale pricing for Shopify
+
+[Open the live page](https://suryanshpatnaik56-lab.github.io/live/wholesaleflow.html)
 
 ![WholesaleFlow: wholesale pricing for Shopify](media/wholesale.jpg)
 
