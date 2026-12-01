@@ -4,6 +4,8 @@ AI agent and workflow developer. B.Tech Computer Science, KIIT Bhubaneswar (2027
 
 Selected projects. Source code is available on request.
 
+Contact: [vortexclipslane@gmail.com](mailto:vortexclipslane@gmail.com)
+
 ## Claims Intake and Triage Console
 
 ![Claims Intake and Triage Console](media/claims.jpg)
