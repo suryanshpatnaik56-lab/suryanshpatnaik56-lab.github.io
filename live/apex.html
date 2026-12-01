@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Dental AI Concierge: enquiries into booked visits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#061214;--panel:#0c1d20;--porcelain:#f2eee6;--mint:#8ff0d8;--mist:#93aaa8;--line:rgba(242,238,230,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--porcelain);font:300 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,56px);background:linear-gradient(var(--deep) 20%,transparent)}
+nav strong{font-weight:500;letter-spacing:.34em;font-size:15px}
+nav a{text-decoration:none;background:var(--porcelain);color:var(--deep);border-radius:99px;padding:8px 24px;font-weight:500;font-size:15px}
+.track{height:620vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,20,.8),transparent 46%),linear-gradient(0deg,var(--deep),transparent 22%)}
+.say{position:absolute;left:clamp(16px,4vw,56px);top:18vh;width:min(560px,44vw)}
+h1{font-weight:200;font-size:clamp(42px,5.6vw,88px);line-height:1.04;letter-spacing:-.02em}
+.say p{margin-top:18px;max-width:38ch;color:var(--mist)}
+.step{transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.step.out{opacity:0;transform:translateY(20px)}
+.chat{position:absolute;left:clamp(16px,4vw,56px);bottom:5vh;width:min(400px,40vw);display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.chat div{padding:11px 18px;border-radius:20px;font-size:15px;line-height:1.45;max-width:88%;display:none;animation:in .4s cubic-bezier(.2,.8,.2,1)}
+.chat div.on{display:block}
+.chat .them{align-self:flex-end;background:var(--mint);color:#04201b;border-bottom-right-radius:6px;font-weight:500}
+.chat .us{align-self:flex-start;background:rgba(242,238,230,.1);backdrop-filter:blur(12px);border-bottom-left-radius:6px}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+section.flat{padding:clamp(70px,12vh,130px) clamp(16px,4vw,56px)}
+h2{font-weight:200;font-size:clamp(38px,5vw,76px);line-height:1.08;letter-spacing:-.02em;max-width:18ch}
+.sub{color:var(--mist);max-width:60ch;margin-top:12px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-top:44px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:24px}
+.log{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.log p{padding:10px 16px;border-radius:18px;max-width:86%;font-size:15px}
+.log .them{align-self:flex-end;background:var(--mint);color:#04201b;font-weight:500}
+.log .us{align-self:flex-start;background:rgba(242,238,230,.08)}
+.asks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.asks button{font:500 14px Outfit,sans-serif;color:var(--porcelain);background:none;border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
+.asks button:hover{border-color:var(--mint)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line);font-weight:300}
+th{color:var(--mist)}
+td.state{color:var(--mint)}
+.fees{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.fees div{padding:24px 18px 0 0}
+.fees b{display:block;font-weight:200;font-size:46px;color:var(--mint);line-height:1.1}
+footer{padding:30px clamp(16px,4vw,56px) 60px;border-top:1px solid var(--line);color:var(--mist);font-size:14px}
+@media (max-width:820px){
+ .shade{background:linear-gradient(180deg,rgba(6,18,20,.85),transparent 34%,transparent 52%,var(--deep) 94%)}
+ .say{top:10vh;width:auto;right:16px}
+ .say h1{font-size:36px}
+ .say p{font-size:14px;margin-top:8px}
+ .chat{right:12px;left:12px;width:auto;bottom:12px}
+ .chat div{font-size:13px;padding:8px 14px}
+ .desk{grid-template-columns:1fr}
+ .box{padding:16px}
+ table{font-size:13px}
+ .fees{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<nav><strong>APEX DENTAL</strong><a href="#demo">Try booking</a></nav>
+
+<div class="track" id="track">
+  <div class="stick">
+    <canvas id="c" aria-label="A porcelain dental arch scanned by a ring of light"></canvas>
+    <div class="shade"></div>
+    <div class="say" aria-live="polite">
+      <div class="step" id="step"><h1 id="h">Answers while the desk is busy</h1><p id="p">A concierge for dental clinics that turns an enquiry into a booked visit.</p></div>
+    </div>
+    <div class="chat" id="chat" aria-hidden="true">
+      <div class="them" data-at=".16" data-to=".62">Do you take Aetna?</div>
+      <div class="us" data-at=".24" data-to=".62">Yes, along with Delta Dental and Cigna. Shall I book you in?</div>
+      <div class="them" data-at=".42" data-to=".82">A cleaning on Friday, please.</div>
+      <div class="us" data-at=".5" data-to=".82">Of course. Your name and a phone number?</div>
+      <div class="them" data-at=".66" data-to="2">Test Patient, (415) 555-0111, 11:30.</div>
+      <div class="us" data-at=".8" data-to="2">Booked: routine cleaning, Friday at 11:30. It is now in the front-desk list.</div>
+    </div>
+  </div>
+</div>
+
+<section class="flat" id="demo">
+  <h2>Book a visit and watch the front desk list</h2>
+  <p class="sub">This preview follows a fixed script. The app itself writes its replies with Gemini.</p>
+  <div class="desk">
+    <div class="box">
+      <div class="log" id="log" aria-live="polite"><p class="us">Welcome to Apex Dental. Ask about prices, insurance or hours, or book a visit.</p></div>
+      <div class="asks">
+        <button data-q="price">What are your prices?</button>
+        <button data-q="ins">Do you take Aetna?</button>
+        <button data-q="hours">When are you open?</button>
+        <button data-q="book">Book a cleaning Friday 11:30</button>
+      </div>
+    </div>
+    <div class="box">
+      <table>
+        <thead><tr><th>Patient</th><th>Visit</th><th>Slot</th><th>Status</th></tr></thead>
+        <tbody id="crm">
+          <tr><td>Maya Lin</td><td>Cleaning</td><td>Thu 10:00</td><td class="state">Confirmed</td></tr>
+          <tr><td>Daniel Brooks</td><td>Invisalign consult</td><td>Sat 11:30</td><td>Needs review</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="fees">
+    <div><b>$120</b>Routine cleaning</div>
+    <div><b>$350</b>Teeth whitening</div>
+    <div><b>$180</b>Emergency visit</div>
+    <div><b>Free</b>Invisalign consult</div>
+  </div>
+</section>
+<footer>A demo for a fictional clinic, built with TypeScript and Gemini. Patient records are made up. It gives no medical advice.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=120, frames=[];
+for(let i=1;i<=N;i++){const im=new Image();im.src='frames/apex/'+String(i).padStart(3,'0')+'.jpg';frames.push(im)}
+const STEPS=[
+ [0,'Answers while the desk is busy','A concierge for dental clinics that turns an enquiry into a booked visit.'],
+ [.2,'Questions, answered','Prices, insurance and opening hours, from the clinic’s own details.'],
+ [.46,'Details, collected','It asks for a name, a number and a time that suits.'],
+ [.76,'Visit, booked','The front desk sees the booking and can review or confirm it.']
+];
+const cv=$('c'), g=cv.getContext('2d');
+let target=0,cur=0,step=0,last=performance.now(),drawn='';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function onScroll(){const r=$('track').getBoundingClientRect();target=clamp(-r.top/(r.height-innerHeight))}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(reduced) cur=target=1;
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio,2);
+  if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);drawn=''}
+  const im=frames[Math.round(cur*(N-1))]; if(!im.complete||!im.naturalWidth)return;
+  const key=im.src+w+'x'+h; if(key===drawn)return; drawn=key;
+  const wide=w>=820, s=(wide?Math.max(w/im.width,h/im.height)*1.04:w/im.width*1.8)*(1+cur*.05);
+  const iw=im.width*s, ih=im.height*s;
+  g.setTransform(d,0,0,d,0,0); g.fillStyle='#061214'; g.fillRect(0,0,w,h);
+  g.drawImage(im,(w-iw)/2+(wide?w*.03:-w*.32),(h-ih)/2+(wide?0:h*.02),iw,ih);
+  if(!wide||ih<h){const t=(h-ih)/2+h*.02;[[t,60],[t+ih,-60]].forEach(([y,k])=>{const gr=g.createLinearGradient(0,y,0,y+k);gr.addColorStop(0,'#061214');gr.addColorStop(1,'rgba(6,18,20,0)');g.fillStyle=gr;g.fillRect(0,Math.min(y,y+k),w,Math.abs(k))})}
+}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(!reduced) cur+=(target-cur)*Math.min(1,dt*8);
+  draw();
+  let s=0; STEPS.forEach((x,i)=>{if(cur>=x[0])s=i});
+  if(s!==step){step=s;$('step').classList.add('out');setTimeout(()=>{$('h').textContent=STEPS[step][1];$('p').textContent=STEPS[step][2];$('step').classList.remove('out')},reduced?0:220)}
+  document.querySelectorAll('#chat div').forEach(el=>el.classList.toggle('on',cur>=+el.dataset.at&&cur<+el.dataset.to));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const Q={
+ price:['What are your prices?','Cleaning $120, whitening $350, emergency visit $180. The Invisalign consult is free.'],
+ ins:['Do you take Aetna?','Yes. We are in network with Delta Dental, Aetna and Cigna.'],
+ hours:['When are you open?','Monday to Friday 8 to 6, Saturday 9 to 2. Closed Sunday.'],
+ book:['Book a cleaning Friday 11:30. I am Test Patient.','Booked: routine cleaning, Friday at 11:30. The front desk can see it now.']
+};
+let booked=false;
+function say(cls,text){const p=document.createElement('p');p.className=cls;p.textContent=text;$('log').append(p);$('log').scrollTop=1e6}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.q; say('them',Q[k][0]);
+  setTimeout(()=>{
+    say('us',k==='book'&&booked?'That slot is already in the list.':Q[k][1]);
+    if(k==='book'&&!booked){booked=true;$('crm').insertAdjacentHTML('afterbegin','<tr><td>Test Patient</td><td>Cleaning</td><td>Fri 11:30</td><td class="state">Booked</td></tr>')}
+  },450);
+});
+</script>
+</body>
+</html>

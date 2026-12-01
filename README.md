@@ -40,6 +40,8 @@ Volume price tiers by customer tag, quick order form and a sign-up approval queu
 
 ## DocPulse Extractor
 
+[Open the live page](https://suryanshpatnaik56-lab.github.io/live/docpulse.html) | [Demo video](media/docpulse-demo.mp4)
+
 ![DocPulse Extractor](media/docpulse.jpg)
 
 Extracts fields from invoices and contracts, checks the arithmetic and flags duplicate charges and risky clauses. Demo with fictional documents.
@@ -47,6 +49,8 @@ Extracts fields from invoices and contracts, checks the arithmetic and flags dup
 **Stack:** TypeScript, Gemini structured outputs
 
 ## Apex Dental AI Concierge
+
+[Open the live page](https://suryanshpatnaik56-lab.github.io/live/apex.html) | [Demo video](media/apex-demo.mp4)
 
 ![Apex Dental AI Concierge](media/apex.jpg)
 
