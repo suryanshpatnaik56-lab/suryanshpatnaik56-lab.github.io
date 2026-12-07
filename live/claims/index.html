@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VORTEX^ — 3D Optical Claims Intelligence · US &amp; UK</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23000000%22/%3E%3Cpath d=%22M4 16 C10 8, 22 8, 28 16 C22 24, 10 24, 4 16 Z%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%23E50914%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%221.6%22 fill=%22%23FFFFFF%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=28">
+  <link rel="modulepreload" href="./corridor-bg.js?v=6">
+  <link rel="modulepreload" href="./eye-flow.js?v=28">
+</head>
+<body class="vana-body">
+  <a class="skip-link" href="#workspace">Skip to claims console</a>
+
+  <!-- Background 3D Perspective Tunnel Canvas -->
+  <div class="stage" aria-hidden="true">
+    <canvas id="corridorCanvas"></canvas>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- VANA Pinned Left-Rail Bracketed Section Indicator & Live Scroll Progress -->
+  <aside class="vana-left-rail" aria-label="Section indicator">
+    <a href="#top" class="vana-rail-tag" id="vanaRailTag">[VISION]</a>
+    <div class="vana-scroll-pct mono" id="vanaScrollPct">00%</div>
+    <nav class="vana-rail-dots" aria-label="Scroll sections">
+      <a href="#top" data-vana-nav="VISION" class="on" title="Vision"><span>[01]</span></a>
+      <a href="#capabilities" data-vana-nav="CAPABILITIES" title="Capabilities"><span>[02]</span></a>
+      <a href="#showcase" data-vana-nav="STUDIO" title="Bento Studio"><span>[03]</span></a>
+      <a href="#damage" data-vana-nav="DAMAGE" title="3D Damage Studio"><span>[04]</span></a>
+      <a href="#workspace" data-vana-nav="CONSOLE" title="Claims Console"><span>[05]</span></a>
+    </nav>
+    <button type="button" class="vana-rail-motion" id="dockMotionBtn" title="Toggle 3D Motion">3D <b>ON</b></button>
+  </aside>
+
+  <!-- Minimal Sleek Top Header -->
+  <header class="topnav vana-topnav">
+    <div class="read-bar" id="readBar" aria-hidden="true"></div>
+    <a href="#top" class="wordmark">
+      <svg class="brand-eye" viewBox="0 0 40 26" fill="none" aria-hidden="true">
+        <path d="M2 13 C10 3, 30 3, 38 13 C30 23, 10 23, 2 13 Z" stroke="#FFFFFF" stroke-width="1.6"/>
+        <g data-pupil-track>
+          <circle cx="20" cy="13" r="5.5" fill="#E50914"/>
+          <circle cx="20" cy="13" r="2" fill="#FFFFFF"/>
+        </g>
+      </svg>
+      <span class="wordmark-name">VORTEX</span>
+      <span class="wordmark-tag">Claims</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#capabilities">[Capabilities]</a>
+      <a href="#showcase">[Studio]</a>
+      <a href="#damage">[3D Damage]</a>
+      <button type="button" data-view="queue" data-scroll="1" class="on">Queue <span class="nav-count" id="navCount">0</span></button>
+      <button type="button" data-view="upload" data-scroll="1">Intake</button>
+      <button type="button" data-view="rules" data-scroll="1">Rulebooks</button>
+      <button type="button" data-view="roi" data-scroll="1">Buyer ROI</button>
+      <button type="button" id="dockSearchBtn" class="nav-util" title="Quick Search (Ctrl+K)">Search <span class="kbd">Ctrl+K</span></button>
+      <button type="button" id="dockAssistBtn" class="nav-util" title="In-App Claims Triage Agent">Triage AI</button>
+      <button type="button" id="dockPilotBtn" class="nav-cta" title="4-Question Conversational Pilot Intake Agent">Start Pilot ›</button>
+    </nav>
+  </header>
+
+  <div class="story" id="top">
+    <!-- ===================================================================
+         SCENES 01 & 02 · 320vh SCROLL-PINNED 3D OPTICAL EYE CINEMA
+         The Eye itself dilates open, rotates its 12-blade 3D iris aperture,
+         and flies the camera INTO the glowing red pupil as you scroll!
+         =================================================================== -->
+    <div class="eye-cinema-track" id="eyeCinemaTrack" data-scene="hero" data-vana-section="VISION">
+      <!-- Scroll anchor for #capabilities at 42% down the track -->
+      <div id="capabilities" class="eye-cap-anchor" data-vana-section="CAPABILITIES" aria-hidden="true"></div>
+
+      <div class="eye-cinema-sticky">
+        <!-- 60fps Scroll-Scrubbed 3D Optical Eye & 12-Blade Aperture Canvas -->
+        <canvas id="eyeFlowCanvas" aria-hidden="true"></canvas>
+
+        <!-- Top & Bottom Optical Telemetry Bar inside the Eye Viewfinder -->
+        <div class="eye-cinema-hud top mono" aria-hidden="true">
+          <span id="eyeHudStageTag">[01 · OPTICAL EYE AWAKENING]</span>
+          <span>US · NAIC / ACORD ($ USD) &nbsp;·&nbsp; UK · FCA ICOBS 8 / LLOYD'S V5.2 (£ GBP)</span>
+          <span id="eyeHudZoomTag">IRIS APERTURE 28% · ZOOM 1.00x</span>
+        </div>
+
+        <!-- PHASE 1 OVERLAY (Scroll 0% -> 38%): VANA [VISION] Hero parting across the live 3D Eye -->
+        <div class="eye-phase eye-phase-vision" id="eyePhaseVision">
+          <div class="vana-hero-frame eye-glass-frame">
+            <div class="vana-panoramic-strip" id="eyeLensWindow">
+              <img src="./images/eye-hero-iris.jpg" alt="Vortex 3D optical iris scanner" loading="eager">
+              <div class="vana-strip-laser" aria-hidden="true"></div>
+              <div class="vana-strip-scrim"></div>
+              <div class="vana-strip-hud">
+                <span>[LIVE 3D OPTICAL APERTURE · SCROLL TO DILATE &amp; ENTER THE EYE]</span>
+                <span id="eyeHudPupilTag">RETICLE X:0.0° Y:0.0°</span>
+              </div>
+            </div>
+
+            <div class="vana-hero-stage">
+              <h1 class="vana-clipped-h1" aria-label="Nothing escapes the optical Vortex Eye">
+                <span class="vline vline-1" id="vLine1">NOTHING ESCAPES</span>
+                <span class="vline vline-2" id="vLine2">THE OPTICAL</span>
+                <span class="vline vline-3" id="vLine3">VORTEX EYE</span>
+              </h1>
+
+              <div class="vana-hero-lower">
+                <p class="vana-hero-copy">
+                  Scroll to open the Vortex Eye. As the 12-blade optical iris dilates, Vortex scans every US &amp; UK claim packet — catching missing documents, altered dates, and billing gaps before reserves are set.
+                </p>
+                <div class="vana-hero-ctas">
+                  <button type="button" class="vana-pill-btn primary" id="heroUkDemoBtn">1-CLICK UK ICOBS 8 + 3D DEMO</button>
+                  <button type="button" class="vana-pill-btn" id="heroPilotIntakeBtn">START 10-CLAIM PILOT (4 Qs)</button>
+                  <button type="button" class="vana-pill-btn" id="heroOpenQueue">EXPLORE QUEUE</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 2 OVERLAY (Scroll 34% -> 100%): Inside the Dilated Pupil — 3D Kinetic Drum + Holographic Deck -->
+        <div class="eye-phase eye-phase-capabilities" id="eyePhaseCapabilities">
+          <div class="vana-kinetic-split">
+            <!-- Left: 3D Cylindrical Rotating Word Drum inside the Iris -->
+            <div class="vana-drum-col">
+              <div class="vana-drum-kicker mono">[INSIDE THE VORTEX IRIS · <span id="vanaDrumStep">01 / 04</span>]</div>
+              <div class="vana-word-stack" id="vanaWordStack" role="tablist" aria-label="Claims verification stages">
+                <button type="button" class="vana-kword active" data-kword="intake" data-kidx="0" data-launch-view="upload" role="tab" aria-selected="true">INTAKE</button>
+                <button type="button" class="vana-kword" data-kword="coverage" data-kidx="1" data-launch-claim="flagged-claim" role="tab" aria-selected="false">COVERAGE</button>
+                <button type="button" class="vana-kword" data-kword="damage" data-kidx="2" data-scroll-target="#damage" role="tab" aria-selected="false">DAMAGE</button>
+                <button type="button" class="vana-kword" data-kword="reserve" data-kidx="3" data-launch-view="rules" role="tab" aria-selected="false">RESERVE</button>
+              </div>
+
+              <div class="vana-kinetic-foot">
+                <div class="vana-kcol">
+                  <h3 id="vanaKTitleLeft">OPTICAL PACKET INTAKE</h3>
+                  <p id="vanaKSubLeft">Reads ACORD 1/2/3, UK Policy Schedules, scanned PDFs &amp; .EML.</p>
+                </div>
+                <div class="vana-kcol">
+                  <h3 id="vanaKTitleRight">PER-FIELD CONFIDENCE</h3>
+                  <p id="vanaKSubRight">Every extracted value is scored and linked to its source span.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3D Holographic Stage Deck floating inside the Eye's Reticle -->
+            <div class="vana-holo-stage" id="vanaHoloStage">
+              <div class="vana-holo-card" id="vanaHoloCard">
+                <div class="holo-backplate" aria-hidden="true"></div>
+                <div class="holo-content" id="vanaHoloContent">
+                  <!-- Pane 0: INTAKE -->
+                  <div class="holo-pane on" data-holo-pane="intake">
+                    <div class="holo-head mono"><span>[01 · 3D OPTICAL PACKET SCAN]</span><b id="holoScanPct">100%</b></div>
+                    <div class="holo-scan-box">
+                      <div class="holo-laser-line" id="holoLaserLine"></div>
+                      <div class="holo-scan-row lit"><span>DOC TYPE</span><b>ACORD 2 / UK SCHEDULE</b><em>99%</em></div>
+                      <div class="holo-scan-row lit"><span>CLAIM NO</span><b>CLM-20577 / CLM-UK-20710</b><em>98%</em></div>
+                      <div class="holo-scan-row lit"><span>POLICY NO</span><b>HLTH-4410-093 / MOT-UK-8840</b><em>97%</em></div>
+                      <div class="holo-scan-row lit"><span>LOSS DATE</span><b>2026-10-18 · VERIFIED</b><em>99%</em></div>
+                      <div class="holo-scan-row lit"><span>CLAIMED</span><b>$9,800.00 · £6,450.00</b><em>96%</em></div>
+                    </div>
+                  </div>
+
+                  <!-- Pane 1: COVERAGE -->
+                  <div class="holo-pane" data-holo-pane="coverage">
+                    <div class="holo-head mono"><span>[02 · CROSS-DOCUMENT DIFF]</span><b class="accent-txt">RISK 90 / 100</b></div>
+                    <div class="holo-diff-list">
+                      <div class="holo-diff-item"><span>CLAIMANT</span><b>James Carter ≠ James Karter</b><em>+30</em></div>
+                      <div class="holo-diff-item"><span>LOSS DATE</span><b>2026-10-18 ≠ 2026-10-19</b><em>+30</em></div>
+                      <div class="holo-diff-item"><span>BILLING GAP</span><b>$9,800 claimed vs $3,360 bill (+$6,440)</b><em>+30</em></div>
+                      <div class="holo-diff-item ok"><span>DUPLICATE CHECK</span><b>Cross-book policy &amp; date sweep active</b><em>OK</em></div>
+                    </div>
+                  </div>
+
+                  <!-- Pane 2: DAMAGE -->
+                  <div class="holo-pane" data-holo-pane="damage">
+                    <div class="holo-head mono"><span>[03 · 3D VOLUMETRIC DAMAGE MAP]</span><b>3 ZONES LOCKED</b></div>
+                    <div class="holo-3d-mini">
+                      <div class="mini-car-3d">
+                        <div class="mini-ring r1"></div>
+                        <div class="mini-ring r2"></div>
+                        <div class="mini-zone z-front">FRONT BUMPER · SEVERE</div>
+                        <div class="mini-zone z-hood">HOOD / BONNET · MODERATE</div>
+                        <div class="mini-zone z-glass">WINDSCREEN · MINOR</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Pane 3: RESERVE -->
+                  <div class="holo-pane" data-holo-pane="reserve">
+                    <div class="holo-head mono"><span>[04 · DETERMINISTIC SILENCE RULE]</span><b>PASS · 4/4</b></div>
+                    <div class="holo-reserve-grid">
+                      <div class="holo-res-card"><span>US · NAIC / ACORD</span><b>$3,380.00</b><small>Gross $3,880 − Deductible $500</small></div>
+                      <div class="holo-res-card"><span>UK · FCA / LLOYD'S V5.2</span><b>£2,825.00</b><small>Gross £3,175 − Excess £350</small></div>
+                    </div>
+                    <div class="holo-silence-bar mono">SILENCE RULE: MISSING DEDUCTIBLE/EXCESS OR LIMIT → HALT (MANUAL_REVIEW_REQUIRED)</div>
+                  </div>
+                </div>
+                <span class="holo-reticle tl">+</span>
+                <span class="holo-reticle tr">+</span>
+                <span class="holo-reticle bl">+</span>
+                <span class="holo-reticle br">+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eye-cinema-hud bot mono" id="eyeScrollHint" aria-hidden="true">
+          <span>↓ SCROLL TO DILATE THE 3D EYE &amp; FLY THROUGH THE IRIS PIPELINE ↓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         SCENE 03 · SCROLL-UNFOLDING 3D [STUDIO] BENTO GRID + MULTI-PLANE DEPTH
+         =================================================================== -->
+    <section class="vana-bento-section" id="showcase" data-vana-section="STUDIO" aria-label="Interactive 3D claims studio">
+      <div class="vana-bento-shell">
+        <div class="vana-section-head">
+          <div>
+            <p class="dmg-kicker">[03 · OPTICAL TRIAGE STUDIO · REAL-TIME PACKET AUDIT]</p>
+            <h2 class="vana-section-title">EVERY DOCUMENT.<br><span>CROSS-EXAMINED.</span></h2>
+          </div>
+          <p class="vana-section-sub">Hover any module to tilt in 3D depth or click to jump directly into packet upload, discrepancy inspection, carrier rulebooks, and 3D damage mapping.</p>
+        </div>
+        <div class="vana-bento-grid" id="vanaBentoGrid">
+          <article class="vana-bento-card" data-poster-3d data-bento-reveal="0" data-launch-view="upload" tabindex="0" role="button" aria-label="Open Packet Intake Studio">
+            <div class="vana-device-frame">
+              <img src="./images/eye-card-scan.jpg" alt="Optical lens scanning document gap" loading="lazy">
+              <div class="vana-device-overlay">
+                <span class="vana-card-tag">[01 · INTAKE]</span>
+                <h3>OPTICAL PACKET<br>VISION</h3>
+                <p>Unpacks forwarded .eml emails, scanned PDFs, ACORD forms, and UK Policy Schedules with per-field confidence.</p>
+                <span class="vana-card-action">UPLOAD PACKET →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="vana-bento-card vana-bento-wide" data-bento-reveal="1">
+            <div class="vana-card-top">
+              <span class="vana-card-tag">[02 · LIVE OPTICAL LOCK]</span>
+              <span class="vana-card-tag">US ($ USD) · UK (£ GBP)</span>
+            </div>
+            <div class="live-drawer vana-drawer" id="heroDrawer" aria-label="Live claims triage preview"></div>
+          </article>
+
+          <article class="vana-bento-card" data-poster-3d data-bento-reveal="2" data-launch-claim="flagged-claim" tabindex="0" role="button" aria-label="Inspect CLM-20577 Discrepancy Audit">
+            <div class="vana-device-frame">
+              <img src="./images/eye-card-gap.jpg" alt="Sentinel eye targeting fracture gap" loading="lazy">
+              <div class="vana-device-overlay">
+                <span class="vana-card-tag">[03 · GAP AUDIT]</span>
+                <h3>FIND EVERY<br>HIDDEN GAP</h3>
+                <p>Locks onto policy mismatches, date drift, duplicate filings, and unsupported billing gaps before payout.</p>
+                <span class="vana-card-action">INSPECT CLM-20577 →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="vana-bento-card" data-poster-3d data-bento-reveal="3" data-launch-view="rules" tabindex="0" role="button" aria-label="Open Carrier Rulebooks">
+            <div class="vana-device-frame">
+              <img src="./images/eye-card-visor.jpg" alt="Sentinel laser-eye profile" loading="lazy">
+              <div class="vana-device-overlay">
+                <span class="vana-card-tag">[04 · AUTHORITY]</span>
+                <h3>UNBLINKING<br>RULEBOOKS</h3>
+                <p>Enforce US MGA and UK Lloyd's Coverholder authority caps, excess thresholds, and 12h–24h SLAs.</p>
+                <span class="vana-card-action">RULEBOOKS →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="vana-bento-card" data-poster-3d data-bento-reveal="4" data-scroll-target="#damage" tabindex="0" role="button" aria-label="Open 3D Damage Studio">
+            <div class="vana-device-frame">
+              <img src="./images/eye-synq-square.jpg" alt="Concentric op-art optical eyes" loading="lazy">
+              <svg class="synq-reticle-overlay" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <g data-pupil-track>
+                  <circle cx="110" cy="110" r="34" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.8"/>
+                  <line x1="66" y1="110" x2="154" y2="110" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.8"/>
+                  <line x1="110" y1="66" x2="110" y2="154" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.8"/>
+                  <circle cx="110" cy="110" r="3.5" fill="#E50914"/>
+                </g>
+              </svg>
+              <div class="vana-device-overlay">
+                <span class="vana-card-tag">[05 · 3D STUDIO]</span>
+                <h3>3D DAMAGE &amp;<br>RESERVE</h3>
+                <p>Interactive 3D vehicle &amp; property zone selector wired to the 4-stage deterministic Silence Rule engine.</p>
+                <span class="vana-card-action">3D DAMAGE STUDIO →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="vana-wide-cta-row">
+          <button type="button" class="vana-wide-cta" data-view="queue" data-scroll="1">OPEN CLAIMS CONSOLE</button>
+          <a href="#damage" class="vana-wide-cta secondary">LAUNCH 3D DAMAGE STUDIO</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================
+       SCENE 04 · [DAMAGE] VOLUMETRIC 3D DAMAGE STUDIO + AUTO-ORBIT TURNTABLE
+       =================================================================== -->
+  <section class="dmg-section vana-surface-section" id="damage" data-vana-section="DAMAGE" aria-label="3D damage selector and deterministic exposure calculator">
+    <div class="dmg-head">
+      <p class="dmg-kicker">[04 · VOLUMETRIC 3D DAMAGE &amp; RESERVE STUDIO · US $ USD &amp; UK £ GBP]</p>
+      <h2 class="dmg-title">MAP THE DAMAGE.<br><span>ZERO GUESSWORK.</span></h2>
+      <p class="dmg-lede">Auto-orbiting 16-layer volumetric 3D vehicle &amp; property scanner with floating 3D holographic target beacons. Click any zone or loss preset to compute deterministic exposure.</p>
+    </div>
+    <div class="dmg-grid">
+      <div class="dmg-stage-wrap">
+        <div class="dmg-toolbar" role="group" aria-label="Line of business and jurisdiction">
+          <button type="button" class="dmg-lob on" data-lob="auto" aria-pressed="true">Auto / Motor</button>
+          <button type="button" class="dmg-lob" data-lob="property" aria-pressed="false">Property</button>
+          <span class="dmg-sep" aria-hidden="true"></span>
+          <button type="button" class="dmg-jur on" data-jur="US" aria-pressed="true" title="United States: NAIC Model Act / ACORD 1-2-3 ($ USD)">US · $ USD</button>
+          <button type="button" class="dmg-jur" data-jur="UK" aria-pressed="false" title="United Kingdom: FCA ICOBS 8 / Consumer Duty / Lloyd's v5.2 (£ GBP)">UK · £ GBP</button>
+          <span class="dmg-sep" aria-hidden="true"></span>
+          <button type="button" class="dmg-cam on" data-cam="iso" title="3D Isometric View">3D Iso</button>
+          <button type="button" class="dmg-cam" data-cam="top" title="Top-Down Plan View">Top Plan</button>
+          <button type="button" class="dmg-cam" data-cam="side" title="Profile View">Profile</button>
+          <button type="button" class="dmg-cam on" id="dmgOrbitBtn" title="Toggle 360° 3D Auto-Orbit">360° Orbit: ON</button>
+          <button type="button" class="dmg-cam" id="dmgIsolateBtn" aria-pressed="false" title="Fade undamaged wireframe layers to 15% opacity">Isolate Damaged Layers</button>
+        </div>
+        <div class="dmg-presets" role="group" aria-label="Quick loss scenarios">
+          <span class="dmg-preset-lbl">LOSS SCENARIOS:</span>
+          <button type="button" class="dmg-preset" data-preset="front_collision">Front Collision</button>
+          <button type="button" class="dmg-preset" data-preset="side_swipe">Side Impact</button>
+          <button type="button" class="dmg-preset" data-preset="rear_end">Rear Impact</button>
+          <button type="button" class="dmg-preset" data-preset="storm_water">Property Storm &amp; Water</button>
+          <button type="button" class="dmg-preset clear" data-preset="clear">Clear Zones</button>
+        </div>
+        <div class="dmg-stage" id="dmgStage" tabindex="0" aria-label="3D damage model. Drag to rotate or click zones.">
+          <div class="dmg-telemetry-hud mono" id="dmgTelemetryHud" aria-live="polite">
+            <span id="dmgHudAngles">YAW 336° · PITCH 58°</span>
+            <span class="dmg-hud-sep">·</span>
+            <span id="dmgHudZone">ACTIVE ZONE: NONE</span>
+          </div>
+          <div class="dmg-model" id="dmgModel"></div>
+          <div class="dmg-floor" aria-hidden="true"></div>
+        </div>
+        <div class="dmg-legend" aria-hidden="true">
+          <span><i class="sw sw-none"></i>Unmarked</span>
+          <span><i class="sw sw-minor"></i>Minor</span>
+          <span><i class="sw sw-moderate"></i>Moderate</span>
+          <span><i class="sw sw-severe"></i>Severe</span>
+          <span class="mono" style="margin-left:auto;color:var(--faint)" id="dmgAngleReadout">PITCH 58° · YAW -24°</span>
+        </div>
+      </div>
+      <aside class="dmg-panel" aria-live="polite">
+        <ol class="dmg-checkpoints" id="dmgCheckpoints" aria-label="Verification checkpoints">
+          <li data-cp="intake"><span>01</span>Intake</li>
+          <li data-cp="coverage_check"><span>02</span>Coverage Check</li>
+          <li data-cp="damage_audit"><span>03</span>Damage Audit</li>
+          <li data-cp="payout"><span>04</span>Payout</li>
+        </ol>
+        <form class="dmg-policy" id="dmgPolicy" autocomplete="off">
+          <div class="dmg-policy-top">
+            <p class="dmg-label">Policy boundary terms</p>
+            <span class="dmg-reg-badge" id="dmgRegBadge">NAIC Model Act · ACORD 1/2/3</span>
+          </div>
+          <label class="dmg-claim-pick">Sync from active claim queue
+            <select id="dmgClaimSelect" name="claim_id">
+              <option value="">— Standalone reserve calculator —</option>
+            </select>
+          </label>
+          <label><span id="dmgEffLabel">Effective date</span><input type="date" name="effective_date" value="2026-01-01"></label>
+          <label><span id="dmgExpLabel">Expiration date</span><input type="date" name="expiration_date" value="2026-12-31"></label>
+          <label><span id="dmgIncLabel">Incident date</span><input type="date" name="incident_date" value="2026-06-15"></label>
+          <label><span id="dmgDedLabel">Deductible ($)</span><input type="number" name="deductible" min="0" step="50" value="500"></label>
+          <label><span id="dmgLimLabel">Coverage limit ($)</span><input type="number" name="coverage_limit" min="0" step="500" value="5000"></label>
+        </form>
+        <div class="dmg-lines" id="dmgLines"><p class="dmg-empty">Select zones on the 3D model to build an itemized schedule.</p></div>
+        <div class="dmg-result" id="dmgResult">
+          <div class="dmg-result-top">
+            <p class="dmg-status" id="dmgStatus">AWAITING INPUT</p>
+            <button type="button" class="dmg-copy-btn" id="dmgCopyBtn">Copy Reserve Audit</button>
+          </div>
+          <p class="dmg-net" id="dmgNet">—</p>
+          <ul class="dmg-issues" id="dmgIssues"></ul>
+          <p class="dmg-disclaimer">Indicative reserve aid only. A licensed adjuster makes every coverage and payment decision.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SCENE 05 · [CONSOLE] LIVE ADJUSTER WORKBENCH
+       =================================================================== -->
+  <section class="solid-workspace vana-surface-section" id="workspace" data-scene="workspace" data-vana-section="CONSOLE">
+    <div class="ws-shell">
+      <div class="ws-topbar">
+        <div>
+          <span class="count-tag">[05 · LIVE ADJUSTER WORKBENCH]</span>
+          <h2 class="display-h2" style="margin-top:8px">CLAIMS <span class="accent-txt">CONSOLE</span></h2>
+          <div class="ws-status-strip">
+            <span><span class="ws-dot"></span>US · NAIC / ACORD 1-2-3 ($ USD)</span>
+            <span class="sep">/</span>
+            <span>UK · FCA ICOBS 8 / Lloyd's v5.2 (£ GBP)</span>
+            <span class="sep">/</span>
+            <span>Human-in-the-loop triage</span>
+          </div>
+        </div>
+        <div class="ws-tabs" role="tablist" aria-label="Console views">
+          <button type="button" class="ws-tab on" role="tab" aria-selected="true" data-view="queue">Claims queue (<span id="tabCount">0</span>)</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="upload">+ Upload packet</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="rules">Carrier rulebooks</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="roi">Buyer ROI &amp; Proof</button>
+        </div>
+      </div>
+
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </section>
+
+  <footer class="site-footer vana-footer">
+    <span class="wordmark">
+      <span class="wordmark-name" style="font-size:18px;font-weight:300;letter-spacing:0.18em">VORTEX</span>
+    </span>
+    <span>[VISION · CAPABILITIES · STUDIO · DAMAGE · CONSOLE] · US ($ USD) &amp; UK (£ GBP)</span>
+  </footer>
+
+  <div id="chatRoot"></div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- HITL Split-Pane Evidence & Override Drawer -->
+  <div id="hitl-backdrop" class="hitl-backdrop" hidden></div>
+
+  <aside id="hitl-drawer" class="hitl-drawer" role="dialog" aria-modal="true" aria-labelledby="hitl-title" aria-hidden="true">
+    <header class="hitl-header">
+      <div class="hitl-header-meta">
+        <span class="hitl-bracket">[HITL · FIELD VERIFICATION]</span>
+        <h3 id="hitl-title" class="hitl-title">POLICY EXCESS</h3>
+      </div>
+      <div class="hitl-header-actions">
+        <span id="hitl-status-pill" class="hitl-pill">UNVERIFIED</span>
+        <button type="button" id="hitl-close-btn" class="hitl-icon-btn" aria-label="Close verification drawer">ESC ×</button>
+      </div>
+    </header>
+
+    <div class="hitl-split-grid">
+      <!-- Left Pane: Cited Source Evidence -->
+      <section class="hitl-pane hitl-pane-evidence" aria-label="Source Document Evidence">
+        <div class="hitl-pane-head">
+          <span id="hitl-citation-id" class="hitl-mono-tag">[C-01-01]</span>
+          <span id="hitl-doc-name" class="hitl-doc-name">fnol_notice.pdf · L1–9</span>
+        </div>
+
+        <div class="hitl-evidence-box">
+          <pre id="hitl-evidence-text" class="hitl-evidence-text"></pre>
+        </div>
+
+        <div class="hitl-evidence-footer">
+          <span class="hitl-meta-label">EXTRACTION CONFIDENCE</span>
+          <span id="hitl-confidence-val" class="hitl-mono-num">0.74</span>
+        </div>
+      </section>
+
+      <!-- Right Pane: Adjuster Override & Verification -->
+      <section class="hitl-pane hitl-pane-override" aria-label="Adjuster Override Controls">
+        <div id="hitl-silence-banner" class="hitl-silence-banner" hidden>
+          <strong>SILENCE RULE ACTIVE</strong>
+          <span>Boundary term missing or invalid. Reserve calculation halted until verified by a licensed adjuster.</span>
+        </div>
+
+        <form id="hitl-override-form" class="hitl-form" novalidate>
+          <div class="hitl-field-row">
+            <span class="hitl-meta-label">EXTRACTED VALUE</span>
+            <div id="hitl-original-val" class="hitl-original-val hitl-mono-num">—</div>
+          </div>
+
+          <label class="hitl-input-group" for="hitl-override-input">
+            <span class="hitl-meta-label">VERIFIED ADJUSTER VALUE</span>
+            <div class="hitl-input-wrap">
+              <span id="hitl-currency-prefix" class="hitl-currency-prefix" hidden>£</span>
+              <input id="hitl-override-input" name="value" type="text" class="hitl-input hitl-mono-num" autocomplete="off" required />
+            </div>
+          </label>
+
+          <label class="hitl-input-group" for="hitl-note-input">
+            <span class="hitl-meta-label">AUDIT NOTE (OPTIONAL)</span>
+            <input id="hitl-note-input" name="note" type="text" class="hitl-input" placeholder="e.g. Confirmed against signed policy schedule" autocomplete="off" />
+          </label>
+
+          <div id="hitl-error-msg" class="hitl-error-msg" role="alert" hidden></div>
+
+          <div class="hitl-form-actions">
+            <button type="button" id="hitl-cancel-btn" class="hitl-btn hitl-btn-ghost">CANCEL</button>
+            <button type="submit" id="hitl-submit-btn" class="hitl-btn hitl-btn-primary">VERIFY &amp; LOCK (1.0)</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Mobile / On-the-Go Quick Action Bar -->
+  <nav class="mobile-quick-bar" id="mobileQuickBar" aria-label="On-the-go quick navigation">
+    <button type="button" data-view="queue" data-scroll="1" class="mq-btn on">Queue</button>
+    <button type="button" data-view="upload" data-scroll="1" class="mq-btn">+ Scan</button>
+    <a href="#damage" class="mq-btn">3D Map</a>
+    <button type="button" data-view="roi" data-scroll="1" class="mq-btn">ROI</button>
+    <button type="button" id="mqAgentBtn" class="mq-btn accent">Eye AI</button>
+  </nav>
+
+  <script src="./mock.js"></script>
+<script type="module" src="./app.js?v=28"></script>
+  <script type="module" src="./damage3d.js?v=28"></script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:9999;font:12px/1.4 system-ui;background:rgba(0,0,0,.75);color:#fff;padding:6px 10px;border-radius:6px">Online demo with fictional sample claims. Uploads are not analysed here.</div>
+</body>
+</html>

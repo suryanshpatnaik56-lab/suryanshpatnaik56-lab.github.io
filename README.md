@@ -8,6 +8,8 @@ Contact: [vortexclipslane@gmail.com](mailto:vortexclipslane@gmail.com)
 
 ## Claims Intake and Triage Console
 
+[Open the live page](https://suryanshpatnaik56-lab.github.io/live/claims/index.html)
+
 ![Claims Intake and Triage Console](media/claims.jpg)
 
 Insurance claim packets are read with offline OCR, cross-checked, screened for duplicates and routed for human review. It never auto-approves or auto-denies. Demo data is fictional.
