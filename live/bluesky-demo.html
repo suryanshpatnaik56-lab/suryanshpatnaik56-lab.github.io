@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo: patient assistant for Blue Sky Family Dentistry</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef3f8;color:#1b2533}
+.note{background:#fff8e1;border-bottom:1px solid #f0d98a;padding:10px 16px;font-size:13px;text-align:center}
+.wrap{max-width:900px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:1fr 380px;gap:24px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.info h1{font-size:24px;margin:0 0 8px} .info p,.info li{font-size:15px;line-height:1.5}
+.card{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;height:600px;overflow:hidden}
+.head{background:#1f6fb2;color:#fff;padding:14px 16px;font-weight:600} .head small{display:block;font-weight:400;opacity:.85}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45}
+.bot{background:#f1f4f8;align-self:flex-start} .me{background:#1f6fb2;color:#fff;align-self:flex-end}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+#chips button{border:1px solid #1f6fb2;color:#1f6fb2;background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+form{display:flex;border-top:1px solid #e3e8ef} input{flex:1;border:0;padding:14px;font-size:14px;outline:none}
+form button{border:0;background:#1f6fb2;color:#fff;padding:0 18px;font-weight:600;cursor:pointer}
+</style></head><body>
+<div class="note">Demo built by Suryansh Patnaik for Blue Sky Family Dentistry. Not live and not affiliated with the practice. Answers use only what your public website said on 15 Dec 2026.</div>
+<div class="wrap">
+<div class="info"><h1>What your patients could get at 9 PM</h1><p>Your email auto-reply says messages are answered within 24 to 48 hours, Monday to Thursday, and your site doesn't say what to do after hours. Most "do you take my insurance?" questions come in exactly then.</p>
+<p>This assistant answers them on the spot, using only facts from your own site:</p>
+<ul><li>Delta Dental and Guardian out of network, explained calmly</li><li>Healthy Smile Membership prices by age</li><li>Hours, address and first-visit details</li><li>Toothaches routed to your phone line, and anything it can't answer turned into a callback request</li></ul>
+<p>Try the buttons, or type your own question.</p></div>
+<div class="card"><div class="head">Blue Sky Family Dentistry<small>Ask about hours, insurance, booking or emergencies</small></div>
+<div id="log"></div><div id="chips"></div>
+<form id="f"><input id="q" placeholder="Type a question..." autocomplete="off"><button>Send</button></form></div>
+</div>
+<script>const D={"hello": "Hi, I'm the after-hours assistant for Blue Sky Family Dentistry. I can answer questions about insurance, our membership plan, hours and booking. What can I help with?", "chips": ["Do you take Delta Dental?", "How much is the membership?", "I have a toothache", "What are your hours?", "What happens at the first visit?"], "urgent": "That sounds urgent. If swelling is affecting your breathing or swallowing, call <b>911</b> or go to the nearest ER now. For a dental emergency during office hours, call us at <b>(512) 717-4786</b> so we can try to see you.", "insurers": [{"k": "delta", "a": "We're <b>out of network with Delta Dental</b>, but we still help with your Delta claims. In most out-of-network cases you pay at the visit and Delta reimburses you. Our team can check your benefits before you come in. Want me to take your name and number so they call you?"}, {"k": "guardian", "a": "We've been <b>out of network with Guardian</b> since 2024. Call <b>(512) 717-4786</b> and the team will check your benefits and go over your options before your visit."}, {"k": "united|uhc", "a": "Yes, we're in network with <b>United Healthcare</b>. We'll verify your benefits before your visit."}, {"k": "bcbs|blue cross|blue shield", "a": "Yes, we're in network with <b>Blue Cross Blue Shield</b>. We'll verify your benefits before your visit."}, {"k": "cigna", "a": "Yes, we're in network with <b>Cigna</b>. We'll verify your benefits before your visit."}, {"k": "haam", "a": "Yes, we work with <b>HAAM</b> members."}, {"k": "medicaid|chip", "a": "Our website doesn't list Medicaid or CHIP. Please call <b>(512) 717-4786</b> and the team can tell you for sure."}], "rules": [{"k": "insur|ppo|network|coverage", "a": "We accept most major PPO plans and verify your benefits before your visit. We're in network with United Healthcare, Blue Cross Blue Shield and Cigna. Delta Dental and Guardian are out of network, but we can still help. Which plan do you have?"}, {"k": "member|no insurance|uninsured|don.?t have insurance|plan cost|how much", "a": "Without insurance, our <b>Healthy Smile Membership</b> is a yearly fee: <b>$175</b> (ages 0 to 4), <b>$275</b> (ages 5 to 15), <b>$454</b> (16 and up), or <b>$650</b> for the periodontal plan. It includes exams, cleanings, X-rays, one emergency exam a year and 15% off many treatments, with no waiting period."}, {"k": "financ|carecredit|payment plan|pay over", "a": "We offer <b>CareCredit</b> financing for qualified patients, and we give you an estimate before treatment starts."}, {"k": "hour|open|close|weekend|saturday|sunday|today", "a": "We're open <b>Monday to Friday, 8:30 AM to 4:30 PM</b>, closed on weekends. You can still book online any time from our New Patients page."}, {"k": "where|address|locat|direction|park", "a": "We're at <b>5915 La Crosse Ave, Ste 105, Austin, TX 78739</b>."}, {"k": "tooth ?ache|pain|hurt|broke|chipped|cracked|emergenc|lost (a )?filling|crown came", "a": "Sorry you're dealing with that. We see dental emergencies. During office hours, call <b>(512) 717-4786</b> so we can fit you in. If it's after hours, leave your name and number here and the team will reach out first thing. If swelling affects breathing or swallowing, go to the ER.", "lead": true}, {"k": "first visit|new patient|first appointment|what to expect", "a": "Your first visit takes about an hour or a little more. It includes a gum check, digital X-rays, photos, an oral cancer screening and a cleaning. You can book online any time from the New Patients page on our website, or call <b>(512) 717-4786</b> (Mon to Fri, 8:30 AM to 4:30 PM)."}, {"k": "book|appoint|schedul|cleaning|checkup|check-up", "a": "You can book online any time from the New Patients page on our website, or call <b>(512) 717-4786</b> (Mon to Fri, 8:30 AM to 4:30 PM)."}, {"k": "invisalign|braces|straight", "a": "Yes, Dr. Corpron offers <b>Invisalign</b>. You can book online any time from the New Patients page on our website, or call <b>(512) 717-4786</b> (Mon to Fri, 8:30 AM to 4:30 PM)."}, {"k": "implant", "a": "Yes, we place dental implants and do full mouth reconstruction. You can book online any time from the New Patients page on our website, or call <b>(512) 717-4786</b> (Mon to Fri, 8:30 AM to 4:30 PM)."}, {"k": "kid|child|son|daughter|baby|toddler", "a": "We see the whole family, from age 1. Kids 0 to 4 can join the membership for $175 a year, and ages 5 to 15 for $275."}, {"k": "sedat|nervous|anxi|scared|nitrous", "a": "We offer <b>nitrous oxide and IV sedation</b> for patients who feel anxious. Let the team know when you book."}, {"k": "whiten", "a": "We offer whitening, and take-home whitening is included in the membership plan."}, {"k": "sleep|snor|apnea|tmj|botox", "a": "Yes, we treat sleep apnea and offer Botox for TMJ. You can book online any time from the New Patients page on our website, or call <b>(512) 717-4786</b> (Mon to Fri, 8:30 AM to 4:30 PM)."}, {"k": "phone|call|number|email|contact", "a": "Call <b>(512) 717-4786</b> or email info@blueskyfamilydentistry.com. Email replies can take 24 to 48 hours, so for anything quick I'm here."}], "fallback": "Good question. I'll pass it to the team so a person answers you. What's your name and the best number to reach you?", "lead_saved": "Thanks. In the real version this goes straight to the front desk with your question, and they call you back the next business day. (Demo only: nothing was sent.)", "es": [], "es_fallback": "Por ahora puedo responder en ingl\u00e9s. Para ayuda en espa\u00f1ol, llame al (512) 717-4786.", "lead_saved_es": "Gracias."};
+const log=document.getElementById('log'),inp=document.getElementById('q'),chips=document.getElementById('chips');
+function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=t;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+let es=false, awaitingLead=false;
+function answer(raw){
+  const s=norm(raw);
+  if(awaitingLead){awaitingLead=false;return es?D.lead_saved_es:D.lead_saved;}
+  es=/(^|[^a-z])(hola|espanol|cita|horario|seguro|aseguranza|dolor|duele|habla|hablan|usted|tengo|necesito|gracias)([^a-z]|$)/.test(s);
+  if(es){
+    for(const r of D.es){if(new RegExp(r.k).test(s))return r.a;}
+    awaitingLead=D.es.length>0; return D.es_fallback;
+  }
+  if(/(swell|breath|bleed(ing)? (a lot|heavily)|knocked out|trauma|accident)/.test(s)) return D.urgent;
+  for(const ins of D.insurers){ if(new RegExp(ins.k).test(s)) return ins.a; }
+  for(const r of D.rules){ if(new RegExp(r.k).test(s)) { if(r.lead) awaitingLead=true; return r.a; } }
+  awaitingLead=true; return D.fallback;
+}
+function ask(t){ if(!t.trim())return; add(t.replace(/</g,'&lt;'),'me'); setTimeout(()=>add(answer(t),'bot'),350); inp.value=''; }
+document.getElementById('f').onsubmit=e=>{e.preventDefault();ask(inp.value);};
+D.chips.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>ask(c);chips.appendChild(b);});
+add(D.hello,'bot');
+</script></body></html>
