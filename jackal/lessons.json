@@ -1,0 +1,238 @@
+{
+ "days": [
+  {
+   "title": "Dec pages and binders",
+   "calls": [
+    {
+     "who": "Luis, auto client",
+     "line": "Quick one: what's my collision deductible?",
+     "q": "Here's his dec page. Tap the line that answers him.",
+     "o": [
+      "Bodily injury liability",
+      "Property damage liability",
+      "Collision",
+      "Comprehensive"
+     ],
+     "a": 2,
+     "why": "His collision deductible is $500. Comprehensive has its own, so check the line before you answer.",
+     "k": "The dec page",
+     "t": "It shows who is insured, what's covered, the limits, the deductibles and the dates. Check it before you answer any coverage question.",
+     "doc": {
+      "title": "Personal auto declarations",
+      "rows": [
+       [
+        "Named insured",
+        "Luis Ortega"
+       ],
+       [
+        "Policy period",
+        "03/01/2026 to 03/01/2027"
+       ],
+       [
+        "Vehicle",
+        "2022 Honda CR-V"
+       ]
+      ],
+      "vals": [
+       "$100,000 / $300,000 limit",
+       "$100,000 limit",
+       "$500 deductible",
+       "$250 deductible"
+      ]
+     }
+    },
+    {
+     "who": "Priya, mortgage lender",
+     "line": "I need proof the Harris home is covered. We close today.",
+     "q": "The policy is approved but not issued yet. What does Priya need?",
+     "o": [
+      "Last year's dec page",
+      "A payment receipt",
+      "A binder from a licensed producer"
+     ],
+     "a": 2,
+     "why": "A binder is temporary proof of coverage until the policy is issued.",
+     "k": "The binder",
+     "t": "It has an end date, so set a reminder to check the policy was issued. At Harbor & Pine, only a licensed producer can issue one."
+    },
+    {
+     "who": "Tom, auto client",
+     "line": "I just bought a truck. Start coverage on it today, okay?",
+     "q": "What do you say?",
+     "o": [
+      "\"Done, you're covered.\"",
+      "\"Let me get a producer. You'll hear from us by 3.\"",
+      "\"We can't help with that.\""
+     ],
+     "a": 1,
+     "why": "You can't start coverage, but you can get the right person and give a clear time.",
+     "k": "What you can't promise",
+     "t": "At Harbor & Pine, only a licensed producer can start coverage. Give a call-back time, then log the call in Applied Epic the same day."
+    }
+   ]
+  },
+  {
+   "title": "Endorsements",
+   "calls": [
+    {
+     "who": "Maria, auto client",
+     "line": "My daughter just got her license. Can you add her to our policy?",
+     "q": "What kind of request is this?",
+     "o": [
+      "A new quote",
+      "An endorsement",
+      "A claim"
+     ],
+     "a": 1,
+     "why": "It changes a policy that's already active.",
+     "k": "The endorsement",
+     "t": "Common ones are adding a driver, swapping a vehicle, or updating a lender or an address."
+    },
+    {
+     "who": "Ben, calling for a sister",
+     "line": "Can you add a truck to my sister's policy?",
+     "q": "What comes first?",
+     "o": [
+      "Check whether Ben is a named insured",
+      "Ask for the VIN",
+      "Open the carrier portal"
+     ],
+     "a": 0,
+     "why": "Only take changes from someone who is allowed to make them.",
+     "k": "Before you start",
+     "t": "Confirm the caller is a named insured and get the request in writing. For a vehicle, collect the VIN, the purchase date and any lender."
+    },
+    {
+     "who": "Luis, auto client",
+     "line": "So is my new car on the policy now?",
+     "q": "You sent the change in the carrier portal an hour ago. What do you say?",
+     "o": [
+      "\"Yes, you're all set.\"",
+      "\"It'll show on your next bill.\"",
+      "\"It's sent. I'll call when the carrier confirms.\""
+     ],
+     "a": 2,
+     "why": "Sent isn't the same as confirmed.",
+     "k": "When it's done",
+     "t": "Wait for the carrier to confirm the effective date. Attach the confirmation in Applied Epic, then check the updated dec page."
+    }
+   ]
+  },
+  {
+   "title": "Certificates of insurance",
+   "calls": [
+    {
+     "who": "Dana, roofing client",
+     "line": "My customer wants proof I'm insured before I start the job.",
+     "q": "Who is the certificate holder?",
+     "o": [
+      "Dana's customer",
+      "Dana",
+      "The insurance carrier"
+     ],
+     "a": 0,
+     "why": "Dana is the insured. The holder is whoever receives the proof.",
+     "k": "What it shows",
+     "t": "A certificate, usually the ACORD 25 form, shows the coverage in place on the day it's issued. It doesn't change the policy."
+    },
+    {
+     "who": "Dana, roofing client",
+     "line": "Their contract asks for $2 million. Can you put that on it?",
+     "q": "Dana's dec page shows $1 million. What goes on the certificate?",
+     "o": [
+      "$2 million, to match the contract",
+      "Nothing, leave it blank",
+      "$1 million, to match the dec page"
+     ],
+     "a": 2,
+     "why": "The certificate reports what the policy has, not what someone wants it to have.",
+     "k": "Before you send it",
+     "t": "Check the holder's exact name and address, that each policy is active, and that the limits match the dec page.",
+     "doc": {
+      "title": "Certificate of insurance",
+      "rows": [
+       [
+        "Insured",
+        "Dana's roofing company"
+       ],
+       [
+        "Certificate holder",
+        "Dana's customer"
+       ],
+       [
+        "General liability, each occurrence",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "who": "Dana, roofing client",
+     "line": "Can you just type them in as an additional insured?",
+     "q": "What do you do?",
+     "o": [
+      "Type it in and send it",
+      "Pass it to the account manager first",
+      "Say it's not possible"
+     ],
+     "a": 1,
+     "why": "A certificate can't add coverage. The policy has to allow it or be endorsed first.",
+     "k": "When to stop",
+     "t": "If you see \"additional insured\" or \"waiver of subrogation\", stop and get the account manager to check the policy."
+    }
+   ]
+  }
+ ],
+ "plan": [
+  {
+   "t": "Dec pages and binders",
+   "d": "Where to find the answer to a coverage question, and what only a producer can do.",
+   "y": "Introduce your producers and say who can bind."
+  },
+  {
+   "t": "Endorsements",
+   "d": "Adding drivers and vehicles, from the first call to the carrier's confirmation.",
+   "y": "Set up their carrier portal logins."
+  },
+  {
+   "t": "Certificates of insurance",
+   "d": "Certificate requests from contractors, and when to stop and ask.",
+   "y": "Do one real certificate together, about 10 minutes."
+  },
+  {
+   "t": "ID cards and billing",
+   "d": "Everyday requests like new ID cards and payment questions.",
+   "y": "Sit in on two calls."
+  },
+  {
+   "t": "A client reports a claim",
+   "d": "What to write down, who to tell, and what never to say about coverage.",
+   "y": "Share one claim that went well and why."
+  },
+  {
+   "t": "Notes that protect you",
+   "d": "Call notes someone else can pick up a year later.",
+   "y": "Read five of their notes."
+  },
+  {
+   "t": "Renewals",
+   "d": "Your renewal timeline, and what to check before one goes out.",
+   "y": "Walk through one renewal coming up."
+  },
+  {
+   "t": "Cancellations",
+   "d": "Late payments, cancellation notices and reinstatement requests.",
+   "y": "Say who can approve exceptions."
+  },
+  {
+   "t": "Upset callers",
+   "d": "How to listen, what to promise, and when to hand the call over.",
+   "y": "Tell them who to come to."
+  },
+  {
+   "t": "A full practice day",
+   "d": "Mixed calls from all ten days, with the ones they missed earlier.",
+   "y": "Read the final report and choose what's next."
+  }
+ ]
+}

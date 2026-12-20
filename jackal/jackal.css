@@ -1,0 +1,31 @@
+.jackal{--lx:0;--ly:0;display:block;cursor:pointer}
+.jackal svg{display:block;width:100%;height:auto;overflow:visible}
+.jackal g,.jackal ellipse{transform-box:view-box}
+.j-all{transform-origin:550px 985px}
+.j-shadow{transform-origin:560px 986px}
+.j-body{transform-origin:550px 985px;animation:j-breathe 3.4s ease-in-out infinite}
+.j-tail{transform-origin:740px 865px}
+.j-head{transform-origin:550px 640px;transform:translate(calc(var(--lx)*7px),calc(var(--ly)*5px)) rotate(var(--tilt,0deg));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.j-face{transform:translate(calc(var(--lx)*13px),calc(var(--ly)*9px));transition:transform .18s ease-out}
+.j-muzzle{transform:translate(calc(var(--lx)*6px),calc(var(--ly)*3px));transition:transform .18s ease-out}
+.j-eyes{transform-origin:550px 495px}
+.j-ear{transform-origin:400px 400px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.j-arm{transform-origin:428px 740px;opacity:0;transition:transform .38s cubic-bezier(.3,1.4,.5,1),opacity .08s linear .3s}
+.j-joy,.j-open,.j-brows{opacity:0}
+.jackal[data-act=cheer] .j-arm,.jackal[data-act=wave] .j-arm-l{opacity:1;transition-delay:0s}
+.jackal[data-act=cheer] .j-arm{transform:rotate(128deg)}
+.jackal[data-act=wave] .j-arm-l{transform:rotate(100deg)}
+.jackal[data-act=cheer] :is(.j-leg-l,.j-leg-r),.jackal[data-act=wave] .j-leg-l{opacity:0}
+.jackal[data-act=cheer] :is(.j-joy,.j-open),.jackal[data-act=wave] .j-open{opacity:1}
+.jackal[data-act=cheer] .j-eyes{opacity:0}
+.jackal[data-act=cheer] .j-tail{animation:j-wag .34s ease-in-out infinite alternate}
+.jackal[data-act=wave]{--tilt:-5deg}
+.jackal[data-act=think]{--tilt:-9deg}
+.jackal[data-act=think] .j-ear-l{transform:rotate(-17deg)}
+.jackal[data-act=think] .j-brows{opacity:1}
+.jackal[data-act=listen]{--tilt:6deg}
+.jackal[data-act=listen] .j-ear{transform:rotate(7deg) scaleY(1.05)}
+.j-off *,.j-paused .jackal *{animation-play-state:paused!important}
+@keyframes j-breathe{50%{transform:scale(1.008,1.018)}}
+@keyframes j-wag{from{transform:rotate(-6deg)}to{transform:rotate(15deg)}}
+@media(prefers-reduced-motion:reduce){.jackal *{animation:none!important;transition:none!important}}

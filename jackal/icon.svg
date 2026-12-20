@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-146 -190 1500 1500" role="img" aria-label="Jackal">
+<rect x="-146" y="-190" width="1500" height="1500" rx="330" fill="#3C1617"/>
+<defs><g id="e"><path fill="#DBA75F" d="M470 342C370 170 210 35 126 35C70 35 46 140 46 258C46 420 110 560 194 627L420 560Z"/><path fill="#F5E5CB" d="M352 403C320 250 210 99 136 99C100 99 91 170 91 247C91 390 150 510 222 560C250 500 290 450 352 403Z"/></g></defs>
+<use href="#e"/><use href="#e" transform="matrix(-1 0 0 1 1208 0)"/>
+<path fill="#DBA75F" d="M604 322C520 322 420 345 352 403C240 500 169 640 169 770C169 950 370 1076 604 1076C838 1076 1039 950 1039 770C1039 640 968 500 856 403C788 345 688 322 604 322Z"/>
+<ellipse cx="604" cy="892" rx="145" ry="116" fill="#F5E5CB"/>
+<g fill="#3C1617"><ellipse cx="404" cy="744" rx="83" ry="86"/><ellipse cx="804" cy="744" rx="83" ry="86"/><path d="M604 810C640 810 663 818 663 836C663 862 634 886 604 886C574 886 545 862 545 836C545 818 568 810 604 810Z"/></g>
+<path d="M604 880V920M520 910C534 944 586 944 604 916C622 944 674 944 688 910" fill="none" stroke="#3C1617" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="428" cy="712" r="24" fill="#fff"/><circle cx="780" cy="712" r="24" fill="#fff"/>
+</svg>
