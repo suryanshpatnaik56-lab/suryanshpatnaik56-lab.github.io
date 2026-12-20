@@ -16,7 +16,7 @@
      "a": 2,
      "why": "His collision deductible is $500. Comprehensive has its own, so check the line before you answer.",
      "k": "The dec page",
-     "t": "It shows who is insured, what's covered, the limits, the deductibles and the dates. Check it before you answer any coverage question.",
+     "t": "Read out what it says: the limits, the deductibles, the dates. \"Would this be covered?\" is a different question, and it goes to a licensed person.",
      "doc": {
       "title": "Personal auto declarations",
       "rows": [
@@ -51,7 +51,7 @@
       "A binder from a licensed producer"
      ],
      "a": 2,
-     "why": "A binder is temporary proof of coverage until the policy is issued.",
+     "why": "A binder is temporary coverage until the policy is issued, and Priya can use it as proof today.",
      "k": "The binder",
      "t": "It has an end date, so set a reminder to check the policy was issued. At Harbor & Pine, only a licensed producer can issue one."
     },
@@ -67,7 +67,7 @@
      "a": 1,
      "why": "You can't start coverage, but you can get the right person and give a clear time.",
      "k": "What you can't promise",
-     "t": "At Harbor & Pine, only a licensed producer can start coverage. Give a call-back time, then log the call in Applied Epic the same day."
+     "t": "At Harbor & Pine, only a licensed producer can start coverage. Some policies cover a new vehicle for a few days, but let the producer check that. Log the call in Applied Epic the same day."
     }
    ]
   },
@@ -77,16 +77,16 @@
     {
      "who": "Maria, auto client",
      "line": "My daughter just got her license. Can you add her to our policy?",
-     "q": "What kind of request is this?",
+     "q": "You've taken the details. Which note do you leave?",
      "o": [
-      "A new quote",
-      "An endorsement",
-      "A claim"
+      "\"Maria called about her daughter.\"",
+      "\"Maria asked to add her daughter Elena as a driver. Sent to Karen. Call Maria by 3.\"",
+      "\"Add daughter to auto. Done.\""
      ],
      "a": 1,
-     "why": "It changes a policy that's already active.",
+     "why": "Anyone in the office could pick that up and finish it.",
      "k": "The endorsement",
-     "t": "Common ones are adding a driver, swapping a vehicle, or updating a lender or an address."
+     "t": "A change to an active policy is called an endorsement. Write down who asked, what they asked for and what happens next, so there's proof it was handled."
     },
     {
      "who": "Ben, calling for a sister",
@@ -133,7 +133,7 @@
      "a": 0,
      "why": "Dana is the insured. The holder is whoever receives the proof.",
      "k": "What it shows",
-     "t": "A certificate, usually the ACORD 25 form, shows the coverage in place on the day it's issued. It doesn't change the policy."
+     "t": "A certificate, usually the ACORD 25 form, shows the coverage in place on the day it's issued. It doesn't change the policy or give the holder any rights under it."
     },
     {
      "who": "Dana, roofing client",
@@ -147,7 +147,7 @@
      "a": 2,
      "why": "The certificate reports what the policy has, not what someone wants it to have.",
      "k": "Before you send it",
-     "t": "Check the holder's exact name and address, that each policy is active, and that the limits match the dec page.",
+     "t": "Check the holder's exact name and that every policy is active. Then tell the account manager the contract asks for more, because Dana may need a higher limit or an umbrella policy.",
      "doc": {
       "title": "Certificate of insurance",
       "rows": [
@@ -186,53 +186,43 @@
  "plan": [
   {
    "t": "Dec pages and binders",
-   "d": "Where to find the answer to a coverage question, and what only a producer can do.",
    "y": "Introduce your producers and say who can bind."
   },
   {
    "t": "Endorsements",
-   "d": "Adding drivers and vehicles, from the first call to the carrier's confirmation.",
    "y": "Set up their carrier portal logins."
   },
   {
    "t": "Certificates of insurance",
-   "d": "Certificate requests from contractors, and when to stop and ask.",
    "y": "Do one real certificate together, about 10 minutes."
   },
   {
-   "t": "ID cards and billing",
-   "d": "Everyday requests like new ID cards and payment questions.",
-   "y": "Sit in on two calls."
-  },
-  {
-   "t": "A client reports a claim",
-   "d": "What to write down, who to tell, and what never to say about coverage.",
-   "y": "Share one claim that went well and why."
-  },
-  {
    "t": "Notes that protect you",
-   "d": "Call notes someone else can pick up a year later.",
    "y": "Read five of their notes."
   },
   {
+   "t": "ID cards and billing",
+   "y": "Sit in on two calls, then go over the first quiz."
+  },
+  {
+   "t": "A client reports a claim",
+   "y": "Share one claim that went well and why."
+  },
+  {
    "t": "Renewals",
-   "d": "Your renewal timeline, and what to check before one goes out.",
    "y": "Walk through one renewal coming up."
   },
   {
    "t": "Cancellations",
-   "d": "Late payments, cancellation notices and reinstatement requests.",
    "y": "Say who can approve exceptions."
   },
   {
    "t": "Upset callers",
-   "d": "How to listen, what to promise, and when to hand the call over.",
    "y": "Tell them who to come to."
   },
   {
    "t": "A full practice day",
-   "d": "Mixed calls from all ten days, with the ones they missed earlier.",
-   "y": "Read the final report and choose what's next."
+   "y": "Go over the last quiz and choose what's next."
   }
  ]
 }
