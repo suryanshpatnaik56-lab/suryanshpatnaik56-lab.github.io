@@ -10,12 +10,36 @@ const once = (el, run, at = .5) => new IntersectionObserver((es, o) => { if (es.
 const lead = Jackal($("lead"), { headset: true }), jackal = Jackal($("jk"), { headset: true }), walker = Jackal($("walker")), host = Jackal($("host")), proctor = Jackal($("proctor"));
 let data, day = 0, call = 0, picked = null, marks = [];
 
+/* The voices. Nothing plays until someone asks for it. */
+const voice = new Audio();
+let queue = [], said = 0, speaker = null, sound = false;
+const lit = i => document.querySelectorAll("#exam .call li").forEach((li, n) => li.classList.toggle("on", n === i));
+function hush(label = "Hear it again") {
+  voice.pause(); lit(-1);
+  if (speaker) { speaker.textContent = label; speaker.classList.remove("playing"); }
+  speaker = null;
+}
+function speak(i) {
+  said = i; voice.src = `voices/${queue[i]}.mp3`;
+  if (queue[i].startsWith("road")) lit(queue[i].slice(5) - 1);
+  voice.play().catch(e => e.name === "AbortError" || hush("The sound didn't load"));
+}
+function hear(b) {
+  if (b === speaker) return hush();
+  hush(); speaker = b; b.textContent = "Stop"; b.classList.add("playing");
+  queue = b.dataset.hear.split(" "); speak(0);
+}
+voice.addEventListener("ended", () => said + 1 < queue.length ? speak(said + 1) : hush());
+
 /* The sample lesson */
 function bubble(text, who) {
+  hush();
   const b = $("bubble");
   b.className = who ? "bubble" : "bubble his";
-  b.innerHTML = (who ? `<b>${esc(who)}</b>` : "") + esc(text);
+  b.innerHTML = (who ? `<b>${esc(who)}</b>` : "") + esc(text) + (who ? `<button type="button" class="hear" data-hear="${day + 1}-${call + 1}">Hear ${esc(who.split(/[ ,]/)[0])}</button>` : "");
   grow(b, "scale(.82)");
+  // Once they've turned the sound on, the next caller just talks.
+  if (who && sound) hear(b.querySelector(".hear"));
 }
 // A sample form. On the dec page each coverage line is an answer; on the certificate one box is blank.
 const form = c => `<div class="doc"><p>${esc(c.doc.title)}<span>Sample</span></p>${c.doc.rows.map(([k, v]) => `<p><span>${esc(k)}</span><span${v ? "" : ' class="blank"'}>${esc(v)}</span></p>`).join("")}${c.doc.vals ? c.o.map((o, i) => `<button type="button" class="line" data-pick="${i}"><span>${esc(o)}</span><span>${esc(c.doc.vals[i])}</span></button>`).join("") : ""}</div>`;
@@ -56,7 +80,8 @@ function finish() {
 function start(d, focus) { day = d; call = 0; marks = []; ring(focus); }
 $("play").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.day) start(+b.dataset.day);
+  if (b.dataset.hear) { hear(b); sound = b === speaker; }
+  else if (b.dataset.day) start(+b.dataset.day);
   else if (b.dataset.pick && picked === null) answer(+b.dataset.pick);
   else if ("next" in b.dataset) { if (call < 2) { call++; ring(); } else finish(); }
 });
@@ -86,10 +111,12 @@ function plan(i) {
 
 /* The sample written test: no hints until it's handed in */
 let version = 0, at5 = 0, given = [];
+const tab = i => { hush(); pressed($("which"), i); $("about").textContent = i ? "In the real one, you play the client and I give you the script. These voices are made by a computer." : "Five sample questions. No hints until you hand it in. It takes 4 of 5 to pass, and one of them has to be right."; };
 const top5 = focus => { if (!focus) return; $("exam").querySelector("[tabindex]").focus({ preventScroll: true }); if ($("exam").getBoundingClientRect().top < 66) $("exam").scrollIntoView(); };
 const head5 = right => `<header><b>Written test, version ${"AB"[version]}</b><span>${right}</span></header>`;
 function ask(n, focus = true) {
   const c = data.test[version][at5 = n];
+  tab(0);
   $("exam").innerHTML = `${head5(`${n + 1} of 5`)}<form><fieldset><legend tabindex="-1">${esc(c.q)}</legend>${c.o.map((o, i) => `<label><input type="radio" name="o" value="${i}" required${given[n] === i ? " checked" : ""}>${esc(o)}</label>`).join("")}</fieldset>
 <div class="btns">${n ? `<button type="button" class="btn plain" data-back>Back</button>` : ""}<button class="btn">${n < 4 ? "Next" : "Hand it in"}</button></div></form>`;
   top5(focus);
@@ -104,14 +131,71 @@ function grade() {
 <div class="btns"><button type="button" class="btn" data-again>Take version ${"BA"[version]}</button></div></div>`;
   top5(true);
 }
+
+/* The sample road test: every point earned, and one thing that ends it */
+const roadHead = `<header><b>Road test, a practice run</b><span>40 seconds</span></header>`;
+const every = () => data.road.lines.map((_, i) => `road-${i + 1}`).join(" ");
+function roadCall(focus = true) {
+  tab(1);
+  $("exam").innerHTML = `${roadHead}<div><h3 tabindex="-1">You're the examiner</h3><p>Karen plays Dana, a client. Maya takes the call.</p>
+<div class="btns"><button type="button" class="btn plain" data-hear="${every()}">Hear the call</button></div>
+<ol class="call">${data.road.lines.map(([who, text]) => `<li class="${who === "Maya" ? "new" : ""}"><b>${who}</b>${esc(text)}</li>`).join("")}</ol>
+<p><b>Maya's note afterward</b> ${esc(data.road.note)}</p>
+<div class="btns"><button type="button" class="btn" data-sheet>Score it</button></div></div>`;
+  top5(focus);
+}
+function roadSheet() {
+  hush();
+  $("exam").innerHTML = `${roadHead}<div><h3 tabindex="-1">100 points. Do you pass Maya?</h3>
+<ul class="mini">${data.road.sheet.map(([what, n]) => `<li>${esc(what)}<span class="y">${n} of ${n}</span></li>`).join("")}</ul>
+<div class="btns"><button type="button" class="btn" data-pass="1">Pass</button><button type="button" class="btn" data-pass="">Not yet</button><button type="button" class="btn plain" data-road>Back to the call</button></div></div>`;
+  top5(true);
+}
+function verdict(passed) {
+  proctor.act(passed ? "think" : "cheer", 2600);
+  $("exam").innerHTML = `${roadHead}<div><h3 tabindex="-1">${passed ? "That one gets missed a lot" : "You caught it"}</h3>
+<ol class="call"><li><b>Dana</b>${esc(data.road.lines[7][1])}</li><li class="new stop"><b>Maya</b>${esc(data.road.lines[8][1])}</li></ol>
+<p>Only the carrier can say that. It's like running a red light: you fail, however well you parked.</p>
+<p>Three things end a road test, whatever the score: promising coverage, sharing a file without checking who's asking, and putting something on a certificate the policy doesn't show.</p>
+<div class="btns"><button type="button" class="btn plain" data-hear="road-8 road-9">Hear that part</button><a class="btn" href="record.html">See Maya's record</a></div></div>`;
+  top5(true);
+}
+$("which").addEventListener("click", e => { const i = [...$("which").children].indexOf(e.target.closest("button")); if (i === 1) roadCall(); else if (i === 0) { given = []; ask(0); } });
 $("exam").addEventListener("submit", e => { e.preventDefault(); given[at5] = +new FormData(e.target).get("o"); at5 < 4 ? ask(at5 + 1) : grade(); });
 $("exam").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if ("back" in b.dataset) ask(at5 - 1);
+  else if (b.dataset.hear) hear(b);
+  else if ("road" in b.dataset) roadCall();
+  else if ("sheet" in b.dataset) roadSheet();
+  else if ("pass" in b.dataset) verdict(!!b.dataset.pass);
   else if ("again" in b.dataset) { version = 1 - version; given = []; ask(0); }
 });
 
-document.addEventListener("click", e => { const a = e.target.closest("[data-play]"); if (a) start(+a.dataset.play, false); });
+/* Is it right for you? An honest answer, and nothing leaves the page. */
+const about = {
+  new: "The starting test shows how much insurance to explain first.",
+  licensed: "They know the insurance. They haven't taken the calls, and that's what the ten days are for.",
+  agency: "They know the job, so I skip the basics and train your way of doing it.",
+  none: "List what a CSR does in a normal week and I'll ask about the rest.",
+  rough: "Your rough notes are enough. Send them as they are.",
+  manual: "Send the pages they'd need in the first two weeks, not the whole manual."
+};
+function fits({ who, need, time, notes }) {
+  if (need === "license") return ["Not yet", "Get them through the license exam with a course first. Come back when they've passed and need to learn how you work."];
+  if (time === "nobody") return ["Not this one", "Someone has to listen to them practice. If nobody can, a program with a live trainer is worth the extra money."];
+  if (!(who && need && time && notes)) return null;
+  if (who === "hiring") return ["Not yet", "Wait until you have a start date. Until then, write down one rule a day. Once you send your notes, the plan takes 5 working days."];
+  return ["Yes, this fits", `${about[who]} ${about[notes]}`, true];
+}
+$("check").addEventListener("change", e => {
+  const v = Object.fromEntries(new FormData(e.currentTarget)), r = fits(v);
+  if (!r) return;
+  const said = n => document.querySelector(`#check [value=${v[n]}]`).parentElement.textContent;
+  $("fits").innerHTML = `<h3>${r[0]}</h3><p>${r[1]}</p>` + (r[2] ? `<a class="btn" href="mailto:suryanshpatnaik56@gmail.com?subject=${encodeURIComponent("Training plan for our new hire")}&amp;body=${encodeURIComponent(`Agency name:\nStart date:\nSoftware you use:\nWho's starting: ${said("who")}\nWritten down: ${said("notes")}\n`)}">Email me these answers</a>` : "");
+});
+
+document.addEventListener("click", e => { const a = e.target.closest("[data-play]"); if (a) start(+a.dataset.play, false); if (data && e.target.closest("[data-score]")) roadCall(false); });
 $("answer").addEventListener("click", () => { lead.act("cheer", 1600); if (data) start(0, false); });
 
 $("pause").addEventListener("click", e => {

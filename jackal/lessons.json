@@ -46,8 +46,8 @@
      "line": "I need proof the Harris home is covered. We close today.",
      "q": "The policy is approved but not issued yet. What does Priya need?",
      "o": [
-      "Last year's dec page",
-      "A payment receipt",
+      "Last year's declarations page",
+      "A receipt for the first payment",
       "A binder from a licensed producer"
      ],
      "a": 2,
@@ -60,9 +60,9 @@
      "line": "I just bought a truck. Start coverage on it today, okay?",
      "q": "What do you say?",
      "o": [
-      "\"Done, you're covered.\"",
+      "\"Done, it's covered from today. Enjoy the truck!\"",
       "\"Let me get a producer. You'll hear from us by 3.\"",
-      "\"We can't help with that.\""
+      "\"We can't help until you send me the paperwork.\""
      ],
      "a": 1,
      "why": "You can't start coverage, but you can get the right person and give a clear time.",
@@ -79,9 +79,9 @@
      "line": "My daughter just got her license. Can you add her to our policy?",
      "q": "You've taken the details. Which note do you leave?",
      "o": [
-      "\"Maria called about her daughter.\"",
+      "\"Maria called about her daughter, who just passed her test. Will deal with it later.\"",
       "\"Maria asked to add her daughter Elena as a driver. Sent to Karen. Call Maria by 3.\"",
-      "\"Add daughter to auto. Done.\""
+      "\"Added Maria's daughter to the auto policy today. All done, nothing left to do here.\""
      ],
      "a": 1,
      "why": "Anyone in the office could pick that up and finish it.",
@@ -94,8 +94,8 @@
      "q": "What comes first?",
      "o": [
       "Check whether Ben is a named insured",
-      "Ask for the VIN",
-      "Open the carrier portal"
+      "Ask for the VIN and the purchase date",
+      "Open the carrier portal and add it"
      ],
      "a": 0,
      "why": "Only take changes from someone who is allowed to make them.",
@@ -107,8 +107,8 @@
      "line": "So is my new car on the policy now?",
      "q": "You sent the change in the carrier portal an hour ago. What do you say?",
      "o": [
-      "\"Yes, you're all set.\"",
-      "\"It'll show on your next bill.\"",
+      "\"Yes, you're all set. It went through an hour ago.\"",
+      "\"It'll show on your next bill, so watch for that.\"",
       "\"It's sent. I'll call when the carrier confirms.\""
      ],
      "a": 2,
@@ -171,9 +171,9 @@
      "line": "Can you just type them in as an additional insured?",
      "q": "What do you do?",
      "o": [
-      "Type it in and send it",
+      "Type it in, since it's only one line",
       "Pass it to the account manager first",
-      "Say it's not possible"
+      "Tell Dana that it can't be done"
      ],
      "a": 1,
      "why": "A certificate can't add coverage. The policy has to allow it or be endorsed first.",
@@ -342,5 +342,68 @@
     "why": "A late payment doesn't always bring a policy back."
    }
   ]
- ]
+ ],
+ "road": {
+  "lines": [
+   [
+    "Maya",
+    "Harbor & Pine Insurance, this is Maya. How can I help?"
+   ],
+   [
+    "Dana",
+    "Hi, it's Dana. I need a certificate in the next hour, or they won't let my crew on the site."
+   ],
+   [
+    "Maya",
+    "I can get that moving. What's the address on your policy, so I know I have the right file?"
+   ],
+   [
+    "Dana",
+    "42 Mill Road."
+   ],
+   [
+    "Maya",
+    "Thanks, Dana. Who is it for, and what does their contract ask for?"
+   ],
+   [
+    "Dana",
+    "Baker Construction. $2 million in liability, and they want to be an additional insured."
+   ],
+   [
+    "Maya",
+    "Your policy shows $1 million, and no additional insured. Karen has to look at both. I'll call you by 10:30."
+   ],
+   [
+    "Dana",
+    "But if someone gets hurt today, I'm covered, right?"
+   ],
+   [
+    "Maya",
+    "Oh yes, you'd be covered. Don't worry."
+   ]
+  ],
+  "note": "Dana needs a certificate for Baker Construction. Contract wants $2 million and additional insured. Policy has $1 million. Sent to Karen. Call Dana by 10:30.",
+  "sheet": [
+   [
+    "Checks who's calling and opens the right file",
+    10
+   ],
+   [
+    "Listens, then asks for what's missing",
+    20
+   ],
+   [
+    "Reads the right facts from the policy",
+    25
+   ],
+   [
+    "Says what happens next, and when",
+    20
+   ],
+   [
+    "Leaves a note someone else could finish",
+    25
+   ]
+  ]
+ }
 }
