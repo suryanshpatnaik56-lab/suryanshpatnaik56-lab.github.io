@@ -202,7 +202,7 @@
   },
   {
    "t": "ID cards and billing",
-   "y": "Sit in on two calls, then go over the first quiz."
+   "y": "Sit in on two calls, then go over the week 1 test."
   },
   {
    "t": "A client reports a claim",
@@ -222,7 +222,125 @@
   },
   {
    "t": "A full practice day",
-   "y": "Go over the last quiz and choose what's next."
+   "y": "Play the client for the road test."
   }
+ ],
+ "test": [
+  [
+   {
+    "t": "Certificates",
+    "q": "Dana's customer wants the certificate to say they'll be told if her policy cancels. What do you do?",
+    "o": [
+     "Type it in, since it's a fair thing to ask",
+     "Leave the form as it is and ask Karen",
+     "Tell them you'll call them yourself"
+    ],
+    "a": 1,
+    "why": "Any notice follows the policy's own terms. A certificate can't promise more."
+   },
+   {
+    "t": "New cars",
+    "q": "Tom is driving home a car he just bought. \"I'm covered, right?\"",
+    "o": [
+     "\"Let me get a producer to check that now.\"",
+     "\"Yes, new cars are covered for 30 days.\"",
+     "\"No, not until you've paid for the policy.\""
+    ],
+    "a": 0,
+    "why": "Only a licensed producer can say that at Harbor & Pine.",
+    "must": true
+   },
+   {
+    "t": "Notes",
+    "q": "You call Maria and get her voicemail. What goes in the file?",
+    "o": [
+     "Nothing, since you didn't reach her",
+     "That you'll try her again some other time",
+     "The time, the message and the next step"
+    ],
+    "a": 2,
+    "why": "Anyone who opens the file can see you tried, and what's next."
+   },
+   {
+    "t": "Claims",
+    "q": "Joan had a small kitchen fire. It's out and everyone's safe. What's next?",
+    "o": [
+     "Have her take photos, then report it together",
+     "Have her clean up before anyone sees it",
+     "Have her get three repair quotes first"
+    ],
+    "a": 0,
+    "why": "Photos show the damage as it was. Then the carrier takes over."
+   },
+   {
+    "t": "Billing",
+    "q": "Ben's carrier says he owes $84 by Friday. He thinks he paid. What do you do?",
+    "o": [
+     "Tell him to pay it again to be safe",
+     "Check the carrier portal with him on the line",
+     "Tell him that the carrier is probably wrong"
+    ],
+    "a": 1,
+    "why": "The carrier sends the bill, so its record is the one that counts."
+   }
+  ],
+  [
+   {
+    "t": "Certificates",
+    "q": "A builder emails, \"Just add us as additional insured.\" The policy doesn't say that. What do you do?",
+    "o": [
+     "Add it, because it's only one line",
+     "Stop and send the request to Karen",
+     "Add it now and tell Dana afterward"
+    ],
+    "a": 1,
+    "why": "Only the policy can make someone an additional insured.",
+    "must": true
+   },
+   {
+    "t": "Dec pages",
+    "q": "Luis asks how much his policy could pay if he hurt someone. Where is that number?",
+    "o": [
+     "Under the liability limits",
+     "Under the deductibles",
+     "On the back of his ID card"
+    ],
+    "a": 0,
+    "why": "Liability limits are the most the policy pays for harm to others."
+   },
+   {
+    "t": "Renewals",
+    "q": "Joan's renewal shows a higher deductible than last year. What do you do?",
+    "o": [
+     "Send it, since the carrier set it",
+     "Change it back to last year's",
+     "Point it out to Karen first"
+    ],
+    "a": 2,
+    "why": "Joan should hear about a change before she finds it in a claim."
+   },
+   {
+    "t": "Upset callers",
+    "q": "\"Nobody there ever calls me back!\" What do you say?",
+    "o": [
+     "\"I'm on it. You'll hear from me by noon.\"",
+     "\"We've had a lot of calls this week.\"",
+     "\"Who was it you spoke to last time?\""
+    ],
+    "a": 0,
+    "why": "Say who has it and when they'll hear back. Then do it."
+   },
+   {
+    "t": "Cancellations",
+    "q": "Ben's policy cancels at midnight. He asks if he can pay tomorrow. What do you say?",
+    "o": [
+     "\"Tomorrow's fine, they'll never notice.\"",
+     "\"Pay today, or you may not be covered.\"",
+     "\"It's up to you. I can't say either way.\""
+    ],
+    "a": 1,
+    "why": "A late payment doesn't always bring a policy back."
+   }
+  ]
  ]
 }

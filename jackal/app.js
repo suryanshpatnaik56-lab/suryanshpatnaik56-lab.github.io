@@ -7,7 +7,7 @@ const grow = (el, from) => moves() && el.animate([{ opacity: 0, transform: from 
 const pressed = (box, i) => [...box.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
 const once = (el, run, at = .5) => new IntersectionObserver((es, o) => { if (es.at(-1).isIntersecting) { o.disconnect(); run(); } }, { threshold: at }).observe(el);
 
-const lead = Jackal($("lead"), { headset: true }), jackal = Jackal($("jk"), { headset: true }), walker = Jackal($("walker")), host = Jackal($("host"));
+const lead = Jackal($("lead"), { headset: true }), jackal = Jackal($("jk"), { headset: true }), walker = Jackal($("walker")), host = Jackal($("host")), proctor = Jackal($("proctor"));
 let data, day = 0, call = 0, picked = null, marks = [];
 
 /* The sample lesson */
@@ -83,6 +83,34 @@ function plan(i) {
       { transform: `translate(0,${y}px)` }], { duration: 500 }).onfinish = () => walker.look(0, 0);
   }
 }
+
+/* The sample written test: no hints until it's handed in */
+let version = 0, at5 = 0, given = [];
+const top5 = focus => { if (!focus) return; $("exam").querySelector("[tabindex]").focus({ preventScroll: true }); if ($("exam").getBoundingClientRect().top < 66) $("exam").scrollIntoView(); };
+const head5 = right => `<header><b>Written test, version ${"AB"[version]}</b><span>${right}</span></header>`;
+function ask(n, focus = true) {
+  const c = data.test[version][at5 = n];
+  $("exam").innerHTML = `${head5(`${n + 1} of 5`)}<form><fieldset><legend tabindex="-1">${esc(c.q)}</legend>${c.o.map((o, i) => `<label><input type="radio" name="o" value="${i}" required${given[n] === i ? " checked" : ""}>${esc(o)}</label>`).join("")}</fieldset>
+<div class="btns">${n ? `<button type="button" class="btn plain" data-back>Back</button>` : ""}<button class="btn">${n < 4 ? "Next" : "Hand it in"}</button></div></form>`;
+  top5(focus);
+}
+function grade() {
+  const qs = data.test[version], ok = qs.map((c, i) => given[i] === c.a), n = ok.filter(Boolean).length;
+  const safe = qs.every((c, i) => ok[i] || !c.must), pass = n > 3 && safe;
+  proctor.act(pass ? "cheer" : "think", 2600);
+  $("exam").innerHTML = `${head5(`${n} of 5 right`)}<div><h3 tabindex="-1">${pass ? "Passed. Next, the road test" : "Not yet"}</h3>
+<p>${pass ? "The score and the date go in the training record." : safe ? "It takes 4 of 5. They'd go back over these and take the other version the next day." : "One question about promising coverage has to be right, whatever the score. They'd go over it and take the other version the next day."}</p>
+<ul class="mini">${qs.map((c, i) => `<li><div>${esc(c.t)}${c.must ? " <small>Has to be right</small>" : ""}${ok[i] ? "" : `<p><b>${esc(c.o[c.a])}</b> ${esc(c.why)}</p>`}</div><span class="${ok[i] ? "y" : "n"}">${ok[i] ? "Right" : "Missed"}</span></li>`).join("")}</ul>
+<div class="btns"><button type="button" class="btn" data-again>Take version ${"BA"[version]}</button></div></div>`;
+  top5(true);
+}
+$("exam").addEventListener("submit", e => { e.preventDefault(); given[at5] = +new FormData(e.target).get("o"); at5 < 4 ? ask(at5 + 1) : grade(); });
+$("exam").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("back" in b.dataset) ask(at5 - 1);
+  else if ("again" in b.dataset) { version = 1 - version; given = []; ask(0); }
+});
+
 document.addEventListener("click", e => { const a = e.target.closest("[data-play]"); if (a) start(+a.dataset.play, false); });
 $("answer").addEventListener("click", () => { lead.act("cheer", 1600); if (data) start(0, false); });
 
@@ -98,7 +126,7 @@ fetch("lessons.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j
   $("week").innerHTML = j.plan.map((p, i) => `<li${i < 3 ? ' class="play3"' : ""}><small>Day ${i + 1}</small><b>${esc(p.t)}</b>${i < 3 ? `<a href="#play" data-play="${i}" aria-label="Play Day ${i + 1}">Play it</a>` : "<i></i>"}<span>${esc(p.y)}</span></li>`).join("");
   for (const type of ["pointerover", "click"]) $("week").addEventListener(type, e => { const li = e.target.closest("li"); if (li) { touched = true; plan([...$("week").children].indexOf(li)); } });
   new ResizeObserver(place).observe($("cal"));
-  start(0, false); plan(0);
+  start(0, false); plan(0); ask(0, false);
   // He walks the first three days once, then waits for you.
   once($("week"), () => [1, 2].forEach(i => setTimeout(() => touched || !moves() || plan(i), i * 950)), .4);
   once($("host"), () => host.act("wave", 2100), .9);
@@ -109,5 +137,5 @@ fetch("lessons.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j
     const r = 1.6, ring = [0, r, -r, r, -r, r, 0].map(d => ({ transform: `rotate(${d}deg)` }));
     [1100, 2100].forEach(t => setTimeout(() => moves() && $("ring").animate(ring, 420), t));
   }
-}).catch(() => { $("desk").innerHTML = `<h3>The sample didn't load</h3><p>Refresh the page to try again.</p>`; });
+}).catch(() => { $("desk").innerHTML = `<h3>The sample didn't load</h3><p>Refresh the page to try again.</p>`; $("exam").innerHTML = `<p>The test didn't load. Refresh the page to try again.</p>`; });
 }
