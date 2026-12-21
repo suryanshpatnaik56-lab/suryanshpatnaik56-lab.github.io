@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only this site's own files may run. No inline code, no outside scripts, nowhere to send a form. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sample training record for a new CSR | Jackal</title>
 <meta name="description" content="A sample training record for a new insurance CSR: test scores, a scored practice call, ten signed skills, check-ups and a certificate.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -90,7 +93,8 @@
 <p><i>Karen W.</i> &nbsp; January 19, 2027</p>
 <p class="fine">Sample. An in-house record, not an insurance license or CE credit.</p>
 </div>
-<div class="btns"><button type="button" class="btn" onclick="print()">Print it</button><a class="btn plain" href="index.html#price">Back to the price</a></div>
+<div class="btns"><button type="button" class="btn" id="print">Print it</button><a class="btn plain" href="index.html#price">Back to the price</a></div>
 </main>
+<script src="page.js"></script>
 </body>
 </html>

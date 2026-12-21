@@ -2,12 +2,12 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const moves = () => !calm.matches && $("pause").getAttribute("aria-pressed") === "false";
+const moves = () => !calm.matches;
 const grow = (el, from) => moves() && el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.3,1.5,.5,1)" });
 const pressed = (box, i) => [...box.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
 const once = (el, run, at = .5) => new IntersectionObserver((es, o) => { if (es.at(-1).isIntersecting) { o.disconnect(); run(); } }, { threshold: at }).observe(el);
 
-const lead = Jackal($("lead"), { headset: true }), jackal = Jackal($("jk"), { headset: true }), walker = Jackal($("walker")), host = Jackal($("host")), proctor = Jackal($("proctor"));
+const lead = Jackal($("lead"), { headset: true }), jackal = Jackal($("jk"), { headset: true }), host = Jackal($("host")), proctor = Jackal($("proctor")), helper = Jackal($("helper"), { headset: true, hunter: true });
 let data, day = 0, call = 0, picked = null, marks = [];
 
 /* The voices. Nothing plays until someone asks for it. */
@@ -15,7 +15,7 @@ const voice = new Audio();
 let queue = [], said = 0, speaker = null, sound = false;
 const lit = i => document.querySelectorAll("#exam .call li").forEach((li, n) => li.classList.toggle("on", n === i));
 function hush(label = "Hear it again") {
-  voice.pause(); lit(-1);
+  voice.pause(); lit(-1); window.speechSynthesis?.cancel();
   if (speaker) { speaker.textContent = label; speaker.classList.remove("playing"); }
   speaker = null;
 }
@@ -86,29 +86,6 @@ $("play").addEventListener("click", e => {
   else if ("next" in b.dataset) { if (call < 2) { call++; ring(); } else finish(); }
 });
 
-/* The two weeks: he hops to the day you point at */
-let at = 0, touched = false;
-const spot = i => {
-  const b = $("week").children[i], w = $("walker");
-  return [0, b.offsetTop + b.offsetHeight - w.offsetHeight + 4];
-};
-const place = () => { const [x, y] = spot(at); $("walker").style.transform = `translate(${x}px,${y}px)`; };
-function plan(i) {
-  const [, y0] = spot(at), [, y] = spot(i);
-  if (i === at && i) return;
-  const hop = i !== at;
-  at = i; place();
-  [...$("week").children].forEach((b, n) => { b.classList.toggle("on", n === i); b.classList.toggle("done", n < i); });
-  if (hop && moves()) {
-    walker.look(.7, Math.sign(y - y0));
-    $("walker").animate([
-      { transform: `translate(0,${y0}px) scale(1.08,.88)`, easing: "cubic-bezier(.2,.6,.4,1)" },
-      { transform: `translate(14px,${Math.min(y0, y) - 34}px) scale(.95,1.06)`, offset: .48, easing: "cubic-bezier(.6,0,.8,.4)" },
-      { transform: `translate(0,${y}px) scale(1.1,.86)`, offset: .84, easing: "ease-out" },
-      { transform: `translate(0,${y}px)` }], { duration: 500 }).onfinish = () => walker.look(0, 0);
-  }
-}
-
 /* The sample written test: no hints until it's handed in */
 let version = 0, at5 = 0, given = [];
 const tab = i => { hush(); pressed($("which"), i); $("about").textContent = i ? "In the real one, you play the client and I give you the script. These voices are made by a computer." : "Five sample questions. No hints until you hand it in. It takes 4 of 5 to pass, and one of them has to be right."; };
@@ -172,47 +149,113 @@ $("exam").addEventListener("click", e => {
   else if ("again" in b.dataset) { version = 1 - version; given = []; ask(0); }
 });
 
-/* Is it right for you? An honest answer, and nothing leaves the page. */
-const about = {
-  new: "The starting test shows how much insurance to explain first.",
-  licensed: "They know the insurance. They haven't taken the calls, and that's what the ten days are for.",
-  agency: "They know the job, so I skip the basics and train your way of doing it.",
-  none: "List what a CSR does in a normal week and I'll ask about the rest.",
-  rough: "Your rough notes are enough. Send them as they are.",
-  manual: "Send the pages they'd need in the first two weeks, not the whole manual."
-};
-function fits({ who, need, time, notes }) {
-  if (need === "license") return ["Not yet", "Get them through the license exam with a course first. Come back when they've passed and need to learn how you work."];
-  if (time === "nobody") return ["Not this one", "Someone has to listen to them practice. If nobody can, a program with a live trainer is worth the extra money."];
-  if (!(who && need && time && notes)) return null;
-  if (who === "hiring") return ["Not yet", "Wait until you have a start date. Until then, write down one rule a day. Once you send your notes, the plan takes 5 working days."];
-  return ["Yes, this fits", `${about[who]} ${about[notes]}`, true];
+/* Ask Jackal. Answers come from the office's rules, or from the visitor's own rule sheet. Nothing is sent. */
+let book, brain, found, rulesNow = [];
+const sheet = () => { try { return JSON.parse(localStorage.getItem("jackal-rules")) || []; } catch { return []; } };
+function says(hint, act, top, title, text, more = []) {
+  $("hint").textContent = hint; grow($("hint"), "scale(.82)"); helper.act(act, act === "got" ? 2600 : 1600); $("says").classList.remove("wait");
+  said1 = `${title}. ${text}`;
+  $("says").innerHTML = `<small>${top}</small><h3 tabindex="-1">${esc(title)}</h3><p>${esc(text)}</p>` + (voiceOf() ? `<button type="button" class="hear" data-say>Hear it</button>` : "") + (found || more.length ? `<p class="fine">${found ? "Not what you meant?" : "Or did you mean one of these?"}</p><div class="tries">${more.map(r => `<button type="button" data-rule="${rulesNow.indexOf(r)}">${esc(r.t)}</button>`).join("")}${found ? `<button type="button" data-rule="none">Who do I ask instead?</button>` : ""}</div>` : "");
+  if (spoken) { spoken = false; aloud1(said1); }
 }
-$("check").addEventListener("change", e => {
-  const v = Object.fromEntries(new FormData(e.currentTarget)), r = fits(v);
-  if (!r) return;
-  const said = n => document.querySelector(`#check [value=${v[n]}]`).parentElement.textContent;
-  $("fits").innerHTML = `<h3>${r[0]}</h3><p>${r[1]}</p>` + (r[2] ? `<a class="btn" href="mailto:suryanshpatnaik56@gmail.com?subject=${encodeURIComponent("Training plan for our new hire")}&amp;body=${encodeURIComponent(`Agency name:\nStart date:\nSoftware you use:\nWho's starting: ${said("who")}\nWritten down: ${said("notes")}\n`)}">Email me these answers</a>` : "");
+const whose = r => r.know ? "Good to know" : r.mine ? "Your rule" : "Harbor &amp; Pine's rule";
+function lost(maybe = []) {
+  const r = rulesNow.find(r => r.r === 10);
+  found = null;
+  says("I don't have a rule for that, so ask a person.", "think", whose(r), "Who to ask", r.say, maybe);
+}
+function tell(q) {
+  const mine = sheet();
+  rulesNow = book.rules.map(r => mine[r.r - 1]?.trim() ? { ...r, say: mine[r.r - 1].trim(), mine: true } : r);
+  found = AskJackal.teach({ ...book, rules: rulesNow }, brain)(q);
+  // One answer on the owner's sheet can cover several rules, so it's only offered once.
+  const { word, stop } = found, rules = found.rules.filter((r, i, all) => !r.mine || all.findIndex(x => x.mine && x.r === r.r) === i).sort((a, b) => !!b.mine - !!a.mine);  // the owner's own words come first
+  if (word) says("Got it! Here's what it means.", "got", "In plain words", word.w[0][0].toUpperCase() + word.w[0].slice(1), word.m, rules);
+  else if (stop) says("Don't answer that one yourself.", "think", whose(stop), stop.t, stop.say, rules);
+  else if (rules.length) says(rules[0].know ? "That isn't one of the office's rules, but here's how it usually works." : "Got it! This is the closest rule I have.", "got", whose(rules[0]), rules[0].t, rules[0].say, rules.slice(1));
+  else lost(found.maybe);
+}
+// He hunts the rule down first. With motion turned off there's no hunt, and the answer comes at once.
+let hunt;
+function hunts(q) {
+  clearTimeout(hunt);
+  const ms = helper.hunt();
+  if (!ms) return tell(q);
+  $("hint").textContent = "Shh. I hear a rule in the grass."; $("says").classList.add("wait");
+  hunt = setTimeout(tell, ms, q);
+}
+$("askform").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("askq").value.trim();
+  if (!book) return;
+  if (!q) { $("hint").textContent = "Type a question first, or tap one."; return $("askq").focus(); }
+  if (matchMedia("(pointer:coarse)").matches) $("askq").blur();  // puts the phone keyboard away, so the answer shows
+  hunts(q);
 });
+$("askq").addEventListener("focus", () => helper.act("listen", 2500));
+$("askq").addEventListener("input", () => helper.act("stalk", 1800));
+$("tries").addEventListener("click", e => { const b = e.target.closest("button"); if (b && book) { $("askq").value = b.textContent; hunts(b.textContent); } });
+$("says").addEventListener("click", e => {
+  if (e.target.closest("[data-say]")) return talk.speaking ? talk.cancel() : aloud1(said1);
+  const b = e.target.closest("[data-rule]"), r = b && rulesNow[b.dataset.rule];
+  if (!b) return;
+  found ||= {};  // they picked a guess, so they can still ask who to go to
+  r ? says("Is it this one?", "listen", whose(r), r.t, r.say) : lost();
+  $("says").querySelector("h3").focus({ preventScroll: true });
+});
+fetch("ask.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { book = j; })
+  .catch(() => { $("hint").textContent = "My rules didn't load. Refresh the page to try again."; });
+// His trained brain loads when they scroll near him. Without it he still matches words.
+const near = new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return; near.disconnect();
+  fetch("brain.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(b => { brain = AskJackal.wake(b); }).catch(() => {});
+}, { rootMargin: "600px" }); near.observe($("ask"));
 
-document.addEventListener("click", e => { const a = e.target.closest("[data-play]"); if (a) start(+a.dataset.play, false); if (data && e.target.closest("[data-score]")) roadCall(false); });
+/* Voice: ask out loud, and he answers out loud. Only voices that live on the device read the answers. */
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition, talk = window.speechSynthesis;
+talk?.getVoices();  // Chrome only fills its voice list after the first ask
+const voiceOf = () => { const vs = (talk?.getVoices() || []).filter(v => v.localService && /^en\b/i.test(v.lang)); return vs.find(v => /^en.US$/i.test(v.lang)) || vs[0]; };
+let said1 = "", spoken = false;
+function aloud1(text) {
+  const v = voiceOf(), b = () => $("says").querySelector("[data-say]");
+  if (!v) return;
+  hush(); talk.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang;
+  u.onstart = () => { helper.act("talk", 0); if (b()) b().textContent = "Stop"; };
+  u.onend = u.onerror = () => { helper.act("got", 900); if (b()) b().textContent = "Hear it again"; };
+  talk.speak(u);
+}
+if (Rec) {
+  const mic = $("mic"); let rec = null;
+  mic.hidden = false;
+  mic.addEventListener("click", async () => {
+    if (rec) return rec.stop();
+    if (!book) return;
+    const r = rec = new Rec(); r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
+    // Newer Chrome can listen on the device itself; use that when it's ready.
+    try { if ("processLocally" in r && await Rec.available?.({ langs: ["en-US"], processLocally: true }) === "available") r.processLocally = true; } catch {}
+    r.onstart = () => { mic.setAttribute("aria-pressed", "true"); $("hint").textContent = "I'm listening. Ask your question."; helper.act("listen", 0); };
+    r.onresult = e => { const q = e.results[0][0].transcript.trim().slice(0, 200); if (q) { $("askq").value = q; spoken = true; hunts(q); } };
+    r.onerror = e => { $("hint").textContent = /allowed/.test(e.error) ? "The mic isn't allowed here, so type the question." : e.error === "no-speech" ? "I didn't hear anything. Tap the mic and try again." : "I couldn't make that out. Try again, or type it."; helper.act("think", 1600); };
+    r.onend = () => { mic.setAttribute("aria-pressed", "false"); if (rec === r) rec = null; };
+    hush(); talk?.cancel(); r.start();
+  });
+}
+
+document.addEventListener("click", e => { if (data && e.target.closest("[data-score]")) roadCall(false); });
 $("answer").addEventListener("click", () => { lead.act("cheer", 1600); if (data) start(0, false); });
 
-$("pause").addEventListener("click", e => {
-  const on = e.currentTarget.getAttribute("aria-pressed") === "false";
-  e.currentTarget.setAttribute("aria-pressed", on);
-  Jackal.pause(on);
-});
+// Lessons and fonts push the page down as they arrive, so a link to a section aims again, until the visitor moves.
+const moved = new AbortController();
+const aim = () => moved.signal.aborted || $(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+document.fonts.addEventListener("loadingdone", aim, { signal: moved.signal });
+for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, () => moved.abort(), { once: true, passive: true });
 
 fetch("lessons.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
   data = j;
   $("days").innerHTML = j.days.map((d, i) => `<button type="button" data-day="${i}"><b>Day ${i + 1}</b> <span>${esc(d.title)}</span></button>`).join("");
-  $("week").innerHTML = j.plan.map((p, i) => `<li${i < 3 ? ' class="play3"' : ""}><small>Day ${i + 1}</small><b>${esc(p.t)}</b>${i < 3 ? `<a href="#play" data-play="${i}" aria-label="Play Day ${i + 1}">Play it</a>` : "<i></i>"}<span>${esc(p.y)}</span></li>`).join("");
-  for (const type of ["pointerover", "click"]) $("week").addEventListener(type, e => { const li = e.target.closest("li"); if (li) { touched = true; plan([...$("week").children].indexOf(li)); } });
-  new ResizeObserver(place).observe($("cal"));
-  start(0, false); plan(0); ask(0, false);
-  // He walks the first three days once, then waits for you.
-  once($("week"), () => [1, 2].forEach(i => setTimeout(() => touched || !moves() || plan(i), i * 950)), .4);
+  start(0, false); ask(0, false);
+  aim();
   once($("host"), () => host.act("wave", 2100), .9);
   // The moon comes up, he looks at the phone, and it rings twice.
   if (moves()) {

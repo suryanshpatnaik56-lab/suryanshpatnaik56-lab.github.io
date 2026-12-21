@@ -263,25 +263,25 @@
    },
    {
     "t": "Claims",
-    "q": "Joan had a small kitchen fire. It's out and everyone's safe. What's next?",
+    "q": "Luis rear-ended someone, and the other driver went to the hospital. Who gets the claim?",
     "o": [
-     "Have her take photos, then report it together",
-     "Have her clean up before anyone sees it",
-     "Have her get three repair quotes first"
+     "The auto carrier and his umbrella, today",
+     "The auto carrier only, since it's a car",
+     "Nobody yet. Wait to see if they sue"
     ],
     "a": 0,
-    "why": "Photos show the damage as it was. Then the carrier takes over."
+    "why": "An injury can go past the auto limits, so the umbrella hears about it too."
    },
    {
-    "t": "Billing",
-    "q": "Ben's carrier says he owes $84 by Friday. He thinks he paid. What do you do?",
+    "t": "Someone else calls",
+    "q": "A car dealer calls: \"Add Ben's new truck and drop his old car.\" What do you do?",
     "o": [
-     "Tell him to pay it again to be safe",
-     "Check the carrier portal with him on the line",
-     "Tell him that the carrier is probably wrong"
+     "Make both changes, since they have the VIN",
+     "Take the details and confirm with Ben first",
+     "Add the truck now and drop the car later"
     ],
     "a": 1,
-    "why": "The carrier sends the bill, so its record is the one that counts."
+    "why": "Only a named insured can change the policy, so Ben has to ask."
    }
   ],
   [
@@ -298,26 +298,26 @@
     "must": true
    },
    {
-    "t": "Dec pages",
-    "q": "Luis asks how much his policy could pay if he hurt someone. Where is that number?",
+    "t": "ID cards",
+    "q": "Luis needs an ID card at the DMV. His policy cancelled last week. What do you do?",
     "o": [
-     "Under the liability limits",
-     "Under the deductibles",
-     "On the back of his ID card"
+     "Tell him what you see, then get a producer",
+     "Send the card he had last month",
+     "Send a card and sort out the policy later"
     ],
     "a": 0,
-    "why": "Liability limits are the most the policy pays for harm to others."
+    "why": "A card is proof of coverage, so check the policy is active first."
    },
    {
-    "t": "Renewals",
-    "q": "Joan's renewal shows a higher deductible than last year. What do you do?",
+    "t": "The price went up",
+    "q": "Tom shops every year. \"Find me something cheaper.\" What do you do first?",
     "o": [
-     "Send it, since the carrier set it",
-     "Change it back to last year's",
-     "Point it out to Karen first"
+     "Start new quotes with three other carriers",
+     "Tell him prices are up everywhere this year",
+     "Find out what changed and check discounts"
     ],
     "a": 2,
-    "why": "Joan should hear about a change before she finds it in a claim."
+    "why": "Check the cause and his details first. A re-quote is the producer's call."
    },
    {
     "t": "Upset callers",

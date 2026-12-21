@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Only this site's own files may run. No inline code, no outside scripts, nowhere to send a form. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten rules to write down before your new CSR starts | Jackal</title>
+<meta name="description" content="A free sheet for insurance agency owners. Answer ten questions about how your office works and print it for your new CSR's desk. No email needed.">
+<meta property="og:title" content="Ten rules to write down before your new CSR starts">
+<meta property="og:description" content="Answer ten questions and print them for your new CSR's desk. Free, and no email needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suryanshpatnaik56-lab.github.io/jackal/rules.html">
+<meta property="og:image" content="https://suryanshpatnaik56-lab.github.io/jackal/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap" rel="stylesheet" media="print">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon.svg" alt="" width="36" height="36">Jackal</a>
+<a class="btn" href="index.html#play">Try a call</a>
+</div></nav>
+<main class="wrap sheet rules">
+<h1>Ten rules to write down before your new CSR starts</h1>
+<p class="intro">They'll ask you most of these in the first two weeks. Write a line or two for each and print the page for their desk. It's free, and nobody sees what you type unless you send it.</p>
+<form id="rules">
+<h2 class="paperonly">How we do things here</h2>
+<ol>
+<li><div><label for="r1"><small>Starting coverage</small>Who can tell a client that coverage has started?</label><p class="eg">Harbor &amp; Pine wrote: Only a licensed producer. Everyone else says, "Let me get a producer. You'll hear from us by 3."</p></div><textarea id="r1" rows="3"></textarea></li>
+<li><div><label for="r2"><small>Changing a policy</small>What do we need before we change a policy?</label><p class="eg">Harbor &amp; Pine wrote: Check that the caller is a named insured, and get the request in writing. Karen looks at it before it goes to the carrier.</p></div><textarea id="r2" rows="3"></textarea></li>
+<li><div><label for="r3"><small>Certificates</small>Which certificates do we stop and check first?</label><p class="eg">Harbor &amp; Pine wrote: Any where the contract says "additional insured" or "waiver of subrogation". Karen checks the policy first.</p></div><textarea id="r3" rows="3"></textarea></li>
+<li><div><label for="r4"><small>Notes</small>What goes in the note after every call?</label><p class="eg">Harbor &amp; Pine wrote: Who called, what they asked, what we said, what happens next and when. Written before the next call.</p></div><textarea id="r4" rows="3"></textarea></li>
+<li><div><label for="r5"><small>Bills</small>What do we do when a client wants to pay a bill?</label><p class="eg">Harbor &amp; Pine wrote: Send the carrier's payment page. Note that they called, never the card number.</p></div><textarea id="r5" rows="3"></textarea></li>
+<li><div><label for="r6"><small>Claims</small>When a client reports a claim, what do we say, and what do we never say?</label><p class="eg">Harbor &amp; Pine wrote: Ask if everyone is safe, take the facts and report it the same day. Never say whether it's covered.</p></div><textarea id="r6" rows="3"></textarea></li>
+<li><div><label for="r7"><small>Renewals</small>When do we start on a renewal, and what do we check?</label><p class="eg">Harbor &amp; Pine wrote: 90 days before, for business clients. Compare names, limits, deductibles, endorsements and price with last year.</p></div><textarea id="r7" rows="3"></textarea></li>
+<li><div><label for="r8"><small>Cancellations</small>What do we do the day a cancellation notice comes in?</label><p class="eg">Harbor &amp; Pine wrote: Look up the reason, the amount and the exact date. Tell the client that day and set a reminder.</p></div><textarea id="r8" rows="3"></textarea></li>
+<li><div><label for="r9"><small>Upset callers</small>When do we hand over an upset caller, and to whom?</label><p class="eg">Harbor &amp; Pine wrote: When the caller asks for someone else, mentions a lawyer or won't stop shouting. Tell Karen the story first.</p></div><textarea id="r9" rows="3"></textarea></li>
+<li><div><label for="r10"><small>When the owner's out</small>Who do we ask instead?</label><p class="eg">Harbor &amp; Pine wrote: Karen first, then a producer. The client hears from us the same day, even if it's only to say when.</p></div><textarea id="r10" rows="3"></textarea></li>
+</ol>
+<div class="btns"><button type="button" class="btn" id="print">Print the sheet</button><button type="button" class="btn plain" id="clear">Clear it</button></div>
+<p class="fine" id="kept">Your answers stay in this browser, so you can stop and come back. Leave out passwords and client details, and clear the sheet if you share the computer. Harbor &amp; Pine is a made-up agency.</p>
+</form>
+<aside>
+<h2>Now let them practice one</h2>
+<p>Send me one of these and I'll turn it into a practice call for your new hire, free. Send all ten and they become the two weeks of lessons and tests, for $199 once.</p>
+<div class="btns"><button type="button" class="btn" id="send">Email me these rules</button><a class="btn plain" href="index.html#ask">Ask Jackal about them</a></div>
+<p id="said" role="status"></p>
+</aside>
+</main>
+<script src="page.js"></script>
+<script src="rules.js"></script>
+</body>
+</html>

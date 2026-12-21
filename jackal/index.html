@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only this site's own files may run. No inline code, no outside scripts, nowhere to send a form. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jackal: two weeks of training for your new CSR</title>
-<meta name="description" content="Two weeks of short daily lessons for your new insurance CSR, built from your own notes and practiced as client calls, then a written test and a road test. Play Day 1 now, no sign-in. $199, one time.">
+<meta name="description" content="Two weeks of short daily lessons for your new insurance CSR, built from your own notes and practiced as client calls, then a written test and a road test. Play Day 1 now, no sign-in. Try it free, then pay $199 if you like the plan.">
 <meta name="theme-color" content="#3C1617">
 <meta property="og:title" content="Train your new CSR the way you work">
-<meta property="og:description" content="Take three client calls, hear the callers, and score a road test. No sign-in. $199, paid once.">
+<meta property="og:description" content="Take three client calls, hear the callers, and score a road test. No sign-in. Try it free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://suryanshpatnaik56-lab.github.io/jackal/">
 <meta property="og:image" content="https://suryanshpatnaik56-lab.github.io/jackal/share.png">
@@ -20,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Loads in the background, so slow fonts never hold up the lesson. -->
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="jackal.css">
 <link rel="stylesheet" href="style.css">
@@ -28,18 +31,17 @@
 <body>
 <nav aria-label="Main"><div class="wrap">
 <a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36">Jackal</a>
-<a class="wide" href="#plan">The two weeks</a>
-<a class="wide" href="#tests">The tests</a>
-<a class="wide" href="#report">Your report</a>
+<a class="wide" href="#how">How it works</a>
+<a class="wide" href="#ask">Ask Jackal</a>
 <a class="wide" href="#price">Price</a>
-<a class="btn" href="#contact">Get a plan</a>
+<a class="btn" href="#contact">Get a free call</a>
 </div></nav>
 
 <main>
 <section class="hero night" id="top">
 <div class="wrap">
 <h1>Train your new CSR the way you work</h1>
-<p class="lead">It's like learning to drive: two weeks of practice calls, then a written test and a road test, all made from your own rough notes. $199, paid once.</p>
+<p class="lead">Two weeks of practice calls made from your own rough notes, then a written test and a road test. Try it free.</p>
 <div class="ring" id="ring"><span class="face" aria-hidden="true">L</span><p><b>Luis is calling</b><span>He has a question about his car</span></p><a class="btn" href="#play" id="answer">Answer</a></div>
 </div>
 <div class="land" aria-hidden="true">
@@ -57,41 +59,19 @@
 <div class="scene"><div class="bubble" id="bubble"></div><div id="jk"></div></div>
 <div class="desk" id="desk"><p>Loading the first call…</p></div>
 </div>
-<p class="fine">A sample for Harbor &amp; Pine Insurance, a made-up agency. The certificate calls follow the wording on the ACORD 25 form. The voices are made by a computer.</p>
+<p class="fine">Harbor &amp; Pine is a made-up agency. The voices are made by a computer.</p>
 </div></section>
 
-<section class="notes" id="notes"><div class="wrap">
-<blockquote class="paper">certs - <mark>check limits vs dec page</mark> EVERY time. if the contract says <mark>additional insured or waiver</mark>, don't send it!! <mark>Karen looks first</mark></blockquote>
+<section class="tests" id="how"><div class="wrap">
 <div>
-<h2>You send a note like this</h2>
-<dl>
-<dt>Check limits vs dec page</dt><dd>becomes a call where the contract asks for $2 million and the dec page says $1 million.</dd>
-<dt>Additional insured or waiver</dt><dd>becomes a call where the right move is to stop, not send.</dd>
-<dt>Karen looks first</dt><dd>tells your new hire who to ask, by name.</dd>
-</dl>
-<a class="btn" href="#play" data-play="2">Play that day</a>
-<p class="fine">Nothing written down? List what a CSR does in a normal week and I'll ask about the rest.</p>
-</div>
-</div></section>
-
-<section id="plan"><div class="wrap">
-<div class="head"><h2>Ten days, one short lesson each</h2><p>What each day needs from you</p></div>
-<div class="cal" id="cal"><ol id="week"></ol><div id="walker"></div></div>
-<p class="fine">A sample order. Yours follows your carriers and your software, like Applied Epic or EZLynx.</p>
-</div></section>
-
-<section class="tests" id="tests"><div class="wrap">
-<div>
-<h2>First a written test, then a road test</h2>
-<p>Nobody gets the phones to themselves until they've passed both.</p>
+<h2>How it works</h2>
 <ol class="road">
-<li><i aria-hidden="true">1</i><small>Day 1</small><b>Starting test</b><p>Ten questions before any lessons. Nobody fails. It shows what to teach and what to skip.</p></li>
-<li><i aria-hidden="true">5</i><small>Day 5</small><b>Week 1 test</b><p>Ten questions, mixed from the week's calls.</p></li>
-<li><i aria-hidden="true">10</i><small>Day 10</small><b>Written test</b><p>Twenty new questions, 16 to pass. Any question about promising coverage has to be right.</p></li>
-<li><i aria-hidden="true">10</i><small>Day 10</small><b>Road test</b><p>You play the client for one call and score it out of 100. I give you the script and the score sheet.</p><a href="#exam" data-score>Score one yourself</a></li>
-<li><i aria-hidden="true">30</i><small>Days 30, 60 and 90</small><b>Check-ups</b><p>Five questions and a look at real files, to see that it stuck.</p></li>
+<li><i aria-hidden="true">1</i><small>Before day 1</small><b>You send your rough notes</b><p>A line like &ldquo;check limits vs dec page every time&rdquo; is enough. Each one becomes a practice call.</p><a href="rules.html">Nothing written down? Use the free rule sheet</a></li>
+<li><i aria-hidden="true">2</i><small>Days 1 to 10</small><b>One short lesson a day</b><p>Practice calls with voices, and they see the ones they missed again.</p></li>
+<li><i aria-hidden="true">3</i><small>Day 10</small><b>A written test, then a road test</b><p>Twenty questions, 16 to pass. Then you play the client for one call and score it out of 100.</p><a href="#exam" data-score>Score one yourself</a></li>
 </ol>
-<a class="btn plain" href="record.html">See a finished training record</a>
+<a href="record.html" class="more">See a finished training record</a>
+<div class="bot"><h3>Training an AI assistant instead?</h3><p>Same notes, same tests. Your rules become instructions your chatbot or AI receptionist can follow, and the written test becomes the questions it has to get right before it talks to a client, including every one it must hand to a licensed person. Ask Jackal, below, was trained and tested this way.</p></div>
 </div>
 <div class="sit">
 <div id="proctor"></div>
@@ -101,79 +81,44 @@
 </div>
 </div></section>
 
-<section class="report" id="report"><div class="wrap">
-<div><h2>You hear about the trouble before a client does</h2>
-<p>One email, in plain words. What went well, what didn't, and the ten minutes that would help most.</p></div>
-<article class="phone" aria-label="Sample report email"><div>
-<header><b>Maya, day 3</b><span>From Jackal, a sample report</span></header>
-<p>Maya finished day 3 on time and has 7 of 9 calls right so far.</p>
-<p>The trouble is certificates. Maya put $2 million on one because the contract asked for it, and the dec page said $1 million. Then Maya typed in an additional insured without a policy check.</p>
-<p><mark>Before Friday, do one real certificate request together. Ten minutes is enough.</mark></p>
-<p>Maya is ready to answer dec page questions with someone listening in.</p>
-</div></article>
-</div></section>
-
-<section class="versus"><div class="wrap">
-<h2>Keep the shadowing. Add what it misses.</h2>
-<table>
-<thead><tr><td></td><th scope="col">What they get</th><th scope="col">What's missing</th><th scope="col">What it costs</th></tr></thead>
-<tbody>
-<tr><th scope="row">Shadowing</th><td>Real calls, next to your best person</td><td>Anything that doesn't come up that week</td><td>Your best person's time</td></tr>
-<tr><th scope="row">A training program</th><td>Full insurance courses, sometimes with a live trainer</td><td>Your own rules, unless they build them in</td><td>$129 to $799 a month at one I checked</td></tr>
-<tr><th scope="row">Jackal</th><td>Your rules, practiced as calls, then tested</td><td>Licensing, CE and a live trainer</td><td>$199, once</td></tr>
-</tbody>
-</table>
-<p class="fine">Price from that program's own site, December 2026.</p>
-</div></section>
-
-<section class="fit" id="fit"><div class="wrap">
-<div>
-<h2>When not to buy this</h2>
-<ul>
-<li><b>They need a license first.</b> Get a course for that. I don't teach the exam.</li>
-<li><b>Nobody can give them ten minutes a day.</b> You'd do better with a program that has a live trainer.</li>
-<li><b>You want reviews from other agencies.</b> Jackal is new and doesn't have any yet. That's why your first call is free.</li>
-</ul>
+<section class="stuck" id="ask"><div class="wrap">
+<div class="head"><h2>Stuck on a call? Ask Jackal</h2><p>Type it or tap the mic. He reads back the closest rule you wrote, out loud if you like, and sends coverage questions to a licensed person.</p></div>
+<div class="play" role="region" aria-label="Ask Jackal">
+<div class="scene"><div class="bubble his" id="hint" role="status">I know the office's rules, and how insurance usually works.</div><div id="helper"></div></div>
+<div class="desk">
+<form id="askform"><label for="askq">What's the question?</label><div><input id="askq" maxlength="200" autocomplete="off" enterkeyhint="send"><button type="button" class="btn plain mic" id="mic" hidden aria-pressed="false" aria-label="Ask out loud"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.08A7 7 0 0 0 19 11Z"/></svg></button><button class="btn">Ask</button></div></form>
+<div id="says" role="status"></div>
+<div class="tries" id="tries" role="group" aria-label="Try one of these"><button type="button">Client bought a new car</button><button type="button">Is a burst pipe covered?</button><button type="button">What's a dec page?</button><button type="button">I got a strange email</button><button type="button">Can I take a card number?</button></div>
 </div>
-<form id="check" aria-label="Is Jackal right for you?">
-<fieldset><legend>Who's starting?</legend><label><input type="radio" name="who" value="new">New to insurance</label><label><input type="radio" name="who" value="licensed">Licensed, first agency job</label><label><input type="radio" name="who" value="agency">From another agency</label><label><input type="radio" name="who" value="hiring">Still hiring</label></fieldset>
-<fieldset><legend>What do they need first?</legend><label><input type="radio" name="need" value="license">To pass the license exam</label><label><input type="radio" name="need" value="ways">To learn how you work</label></fieldset>
-<fieldset><legend>Who can give them ten minutes a day?</legend><label><input type="radio" name="time" value="me">Me or my best CSR</label><label><input type="radio" name="time" value="nobody">Nobody right now</label></fieldset>
-<fieldset><legend>What do you have written down?</legend><label><input type="radio" name="notes" value="none">Nothing</label><label><input type="radio" name="notes" value="rough">Rough notes</label><label><input type="radio" name="notes" value="manual">A full manual</label></fieldset>
-<div id="fits" role="status"><p>Four taps and you get a straight answer. Nothing is sent to me.</p></div>
-</form>
+</div>
+<p class="fine">Typed questions stay on this page. The mic uses your browser's own speech service, which may work online. Fill in the <a href="rules.html">free rule sheet</a> and he'll read your own rules back.</p>
 </div></section>
 
 <section class="price" id="price"><div class="wrap">
 <div>
-<h2>$199, and it's yours to use again</h2>
+<h2>Try it free, then pay $199 if you like it</h2>
 <ul class="gets">
 <li>Ten lessons built from your notes, with voices on the calls</li>
 <li>A starting test, a week 1 test and a written test in two versions</li>
-<li>A script and score sheet for the road test</li>
-<li>Progress reports by email</li>
-<li>A training record you both sign, with a certificate</li>
-<li>Check-ups for days 30, 60 and 90</li>
+<li>A road test script and score sheet</li>
+<li>Progress reports by email and a training record you both sign</li>
+<li>Check-ups at days 30, 60 and 90</li>
+<li>For a new hire, or for an AI assistant you're setting up</li>
 </ul>
-<a class="btn plain" href="record.html">See a sample training record</a>
 <table>
 <tbody>
-<tr><th scope="row">When you send your notes</th><td>$99.50</td></tr>
-<tr><th scope="row">After you've seen the plan and like it</th><td>$99.50</td></tr>
+<tr><th scope="row">A practice call made from one of your rules</th><td>Free</td></tr>
+<tr><th scope="row">When you send your notes</th><td>Nothing</td></tr>
+<tr><th scope="row">After you've seen the plan and like it</th><td>$199</td></tr>
 </tbody>
-<tfoot><tr><th scope="row">One role, lessons and tests</th><td>$199.00</td></tr></tfoot>
 </table>
-<p>You see the plan within 5 working days of sending your notes. One round of changes is included. If you don't like the plan, you don't pay the second half. Use it again for your next hire in the same role.</p>
-<p><a href="#contact">Not sure yet? Send one rule first</a> and play the call I make from it, free.</p>
+<p>You see the plan within 5 working days. One round of changes is included. If you don't like it, you don't pay anything.</p>
 </div>
 <div class="ask">
-<h3>Couldn't I do this with ChatGPT?</h3><p>You could, if you have the time. You'd write 30 calls and 40 test questions, check each one against your own rules, and make sure nobody can pass by guessing. That's the work you're paying for.</p>
-<h3>What if they aren't licensed yet?</h3><p>Tell me, and the lessons show where they stop and pass the call on. You confirm the rules for your state.</p>
-<h3>Is two weeks enough?</h3><p>Not for the whole job. That takes months. It covers the everyday calls and shows you what to work on next.</p>
-<h3>What if they don't pass?</h3><p>They go back over what they missed and take the second version the next day. Use the scores to decide what to teach next, not who keeps the job. Tests used for that have their own legal rules.</p>
-<h3>Is this how bigger companies do it?</h3><p>Yes. It follows the Kirkpatrick Model, a well-known way to check training: was it useful, did they learn it, do they use it on real calls, and did it help the office?</p>
-<h3>Who checks that it's right?</h3><p>You do. You and your best CSR read the lessons and take the tests before your new hire does, and I mark anything your notes didn't cover.</p>
-<h3>What happens to our documents?</h3><p>I use them only for your plan and delete them if you ask. Please don't send client files.</p>
+<details><summary>Why not have them shadow our best CSR?</summary><p>Shadowing takes your best person off the phones, and each new hire picks up a slightly different way of doing things. Here every hire practices your rules the same way, and someone with experience practices yours, not their last agency's.</p></details>
+<details><summary>Couldn't I do this with ChatGPT?</summary><p>You could, if you have the time. You'd write 30 calls and 40 test questions, check each one against your own rules, and make sure nobody can pass by guessing. That's the work you're paying for.</p></details>
+<details><summary>Who checks that it's right?</summary><p>You do. You and your best CSR read the lessons and take the tests before your new hire does, and I mark anything your notes didn't cover.</p></details>
+<details><summary>What happens to our documents?</summary><p>I use them only for your plan and delete them if you ask. Please don't send client files.</p></details>
 </div>
 </div></section>
 
@@ -181,20 +126,20 @@
 <svg class="near" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0H1600V30C1340 30 1120 104 800 104S260 30 0 30Z"/></svg>
 <div class="wrap">
 <div class="say">
-<h2>Try it with one of your own rules</h2>
-<p class="lead">Send me one thing your new hire has to get right. I'll send back a practice call made from it, with a voice, within two working days. It's free, and you don't have to buy anything.</p>
-<div class="btns"><a class="btn" href="mailto:suryanshpatnaik56@gmail.com?subject=One%20of%20our%20rules&amp;body=Agency%20name%3A%0AThe%20rule%3A%0AWhat%20goes%20wrong%20when%20someone%20forgets%20it%3A%0A">Send one rule</a>
-<a class="btn" href="mailto:suryanshpatnaik56@gmail.com?subject=Training%20plan%20for%20our%20new%20hire&amp;body=Agency%20name%3A%0ARole%3A%0AStart%20date%3A%0ASoftware%20you%20use%3A%0A">Start a full plan</a></div>
-<p class="addr">suryanshpatnaik56@gmail.com</p>
+<h2>Get a free practice call</h2>
+<p class="lead">Send me one thing your new hire has to get right. Within two working days you get a practice call made from it, with a voice. Setting up an AI assistant? Say so, and you get the test questions it has to pass. You don't have to buy anything.</p>
+<div class="btns"><a class="btn" href="mailto:suryanshpatnaik56@gmail.com?subject=One%20of%20our%20rules&amp;body=Agency%20name%3A%0AA%20new%20hire%20or%20an%20AI%20assistant%3A%0AThe%20rule%3A%0AWhat%20goes%20wrong%20when%20someone%20forgets%20it%3A%0A">Send one rule</a></div>
+<p class="addr">Ready for the whole plan? <a href="mailto:suryanshpatnaik56@gmail.com?subject=Training%20plan%20for%20our%20new%20hire&amp;body=Agency%20name%3A%0AA%20new%20hire%20or%20an%20AI%20assistant%3A%0ARole%3A%0AStart%20date%3A%0ASoftware%20you%20use%3A%0A">Email suryanshpatnaik56@gmail.com</a></p>
 </div>
 <div class="land"><i class="moon"></i><div id="host"></div></div>
 </div>
 </section>
 </main>
 
-<footer><div class="wrap"><p>Jackal makes training plans for independent insurance agencies. Applied Epic, EZLynx, ACORD and the Kirkpatrick Model belong to their owners, and Jackal isn't affiliated with them.</p>
-<button type="button" id="pause" aria-pressed="false">Pause Jackal's movement</button></div></footer>
+<footer><div class="wrap"><p>Jackal makes training plans for independent insurance agencies.</p><p class="links"><a href="rules.html">Free rule sheet</a> <a href="record.html">Sample training record</a></p></div></footer>
+<script src="page.js"></script>
 <script src="jackal.js"></script>
+<script src="ask.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

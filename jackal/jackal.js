@@ -8,7 +8,14 @@ const arm = `<path fill="none" stroke="#DBA75F" stroke-width="62" stroke-linecap
 const flip = s => `<g transform="matrix(-1 0 0 1 1100 0)">${s}</g>`;
 const eye = `<ellipse cx="443" cy="491" rx="44" ry="46" fill="#3C1617"/>`;
 
-const art = headset => `<svg viewBox="200 90 780 910" aria-hidden="true" focusable="false">
+// The hunt: dry grass, and a rule that tries to run for it.
+const tuft = x => `<path fill="#BE8444" d="M${x - 44} 994Q${x - 50} 925 ${x - 84} 892Q${x - 30} 920 ${x - 18} 994Z"/><path fill="#8D745D" d="M${x - 22} 994Q${x - 22} 900 ${x + 4} 850Q${x + 20} 910 ${x + 16} 994Z"/><path fill="#BE8444" d="M${x + 8} 994Q${x + 24} 920 ${x + 76} 896Q${x + 44} 930 ${x + 40} 994Z"/>`;
+const page = `<path fill="#fff" stroke="#3C1617" stroke-width="9" stroke-linejoin="round" d="M-50 -64H24L50 -38V64H-50Z"/><path fill="none" stroke="#3C1617" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M24 -64V-38H50"/><path fill="none" stroke="#D9AE5F" stroke-width="10" stroke-linecap="round" d="M-27 -18H26M-27 8H26M-27 34H4"/>`;
+const wild = `<g class="j-note"><g class="j-run"><path fill="none" stroke="#3C1617" stroke-width="10" stroke-linecap="round" d="M-20 64L-28 88H-40M20 64L28 88H40"/>${page}</g></g>
+<g class="j-dust" fill="#8D745D">${[[-190, 12], [-130, 20], [130, 20], [190, 12]].map(([x, r]) => `<circle cx="${550 + x}" cy="${975 - r}" r="${r}"/>`).join("")}</g>
+<g class="j-grass">${[[250, 1.1], [365, 1.5], [480, 1.05], [610, 1.15], [735, 1.6], [870, 1.2]].map(([x, k]) => `<g transform="translate(${x} 994) scale(${k}) translate(0 -994)">${tuft(0)}</g>`).join("")}</g>`;
+
+const art = (headset, hunter) => `<svg viewBox="200 90 780 910" aria-hidden="true" focusable="false">
 <ellipse class="j-shadow" cx="560" cy="986" rx="250" ry="16" fill="#3C1617" opacity=".12"/>
 <g class="j-all">
 <g class="j-tail"><path fill="#DBA75F" d="M700 890C860 940 928 840 928 742C928 725 925 710 922 698C915 660 920 620 935 588L796 648C786 680 786 710 787 742C787 775 775 800 750 815Z"/><path fill="#3C1617" d="M922 698C918 712 905 714 898 702C893 693 887 684 884 683C876 690 872 706 858 706C846 706 848 692 844 680C842 670 838 662 835 662C825 668 818 676 805 675C797 674 797 660 796 648C805 605 850 568 905 568C930 568 940 572 935 588C917 625 918 660 922 698Z"/></g>
@@ -29,18 +36,18 @@ ${headset ? `<g class="j-set"><path fill="none" stroke="#3C1617" stroke-width="1
 <g class="j-joy" fill="none" stroke="#3C1617" stroke-width="13" stroke-linecap="round"><path d="M404 502C412 466 474 466 482 502M618 502C626 466 688 466 696 502"/></g>
 <g class="j-muzzle"><ellipse cx="550" cy="570" rx="78" ry="62" fill="#F5E5CB"/>
 <g class="j-open"><path fill="#3C1617" d="M511 586C530 597 570 597 589 586C588 612 572 626 550 626C528 626 512 612 511 586Z"/><path fill="#D98B80" d="M530 612C538 603 562 603 570 612C565 622 558 626 550 626C542 626 535 622 530 612Z"/></g>
+${hunter ? `<g class="j-catch"><g transform="translate(556 648) rotate(-8)">${page}</g></g>` : ""}
 <path fill="none" stroke="#3C1617" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M550 560V586M505 580C510 598 541 600 550 587C559 600 590 598 595 580"/>
 <path fill="#3C1617" d="M550 527C570 527 581 532 581 542C581 556 566 567 550 567C534 567 518 556 518 542C518 532 530 527 550 527Z"/></g>
-</g></g></g></svg>`;
+</g></g></g>${hunter ? wild : ""}</svg>`;
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const pack = [];
-let paused = false;
-const quiet = () => still.matches || paused;
+const quiet = () => still.matches;
 
-window.Jackal = (host, { headset = false } = {}) => {
+window.Jackal = (host, { headset = false, hunter = false } = {}) => {
   host.classList.add("jackal");
-  host.innerHTML = art(headset);
+  host.innerHTML = art(headset, hunter);
   const q = s => host.querySelector(s), all = q(".j-all"), shadow = q(".j-shadow");
   let back, seen = true;
   const play = (el, frames, opts) => quiet() ? null : el.animate(frames, opts);
@@ -65,6 +72,29 @@ window.Jackal = (host, { headset = false } = {}) => {
       if (hold) back = setTimeout(() => { host.dataset.act = ""; }, hold);
     },
     leap,
+    // Crouch, wiggle, pounce. Returns how long it takes, or 0 when he isn't moving.
+    hunt() {
+      if (quiet() || !seen) return 0;
+      const ms = 1500, t = { duration: ms }, at = (offset, transform, easing = "ease-in-out") => ({ offset, transform, easing });
+      me.act("stalk", 0); look(0, 0);
+      play(all, [at(0, "none"), at(.14, "scale(1.07,.84)"),
+        ...[-1, 1, -1, 1, -1].map((s, i) => at(.3 + i * .065, `translateX(${s * 15}px) rotate(${s * 2}deg) scale(1.08,.82)`)),
+        at(.66, "scale(1.14,.7)", "cubic-bezier(.2,.7,.4,1)"), at(.8, "translateY(-190px) scale(.95,1.08)", "cubic-bezier(.6,0,.8,.4)"),
+        at(.92, "translateY(10px) scale(1.14,.8)", "ease-out"), at(1, "none")], t);
+      play(shadow, [at(0, "none"), at(.66, "scaleX(1.1)"), at(.8, "scaleX(.55)"), at(.92, "scaleX(1.1)"), at(1, "none")], t);
+      play(q(".j-note"), [at(0, "translate(1010px,905px)"), at(.16, "translate(820px,905px)"), at(.34, "translate(880px,905px)"), at(.56, "translate(620px,905px)"), at(.72, "translate(570px,905px)"), at(.9, "translate(550px,930px)"), at(1, "translate(550px,1010px)")], t);
+      play(q(".j-run"), Array.from({ length: 13 }, (_, i) => ({ transform: `translateY(${i % 2 ? -26 : 0}px) rotate(${i % 2 ? 7 : -7}deg)` })), t);
+      play(q(".j-face"), [at(0, "none"), at(.16, "translate(34px,16px)"), at(.34, "translate(38px,18px)"), at(.56, "translate(8px,24px)"), at(.8, "translate(0,20px)"), at(1, "none")], t);
+      play(q(".j-head"), [at(0, "translateY(60px)"), at(.14, "translateY(74px)"), at(.66, "translateY(104px)"), at(.8, "translateY(-8px)"), at(.92, "translateY(54px)"), at(1, "none")], t);
+      // His front legs swing out for the pounce.
+      const swing = [[0, 0, 30], [.67, 0, 30], [.7, 1, 60], [.8, 1, 118], [.91, 1, 48], [.95, 0, 20], [1, 0, 0]];
+      for (const s of "lr") {
+        play(q(".j-arm-" + s), swing.map(([offset, opacity, d]) => ({ offset, opacity, transform: `rotate(${d}deg)` })), t);
+        play(q(".j-leg-" + s), swing.map(([offset, o]) => ({ offset, opacity: 1 - o })), t);
+      }
+      play(q(".j-dust"), [{ opacity: 0, offset: .88 }, { opacity: .55, offset: .92, transform: "none" }, { opacity: 0, offset: 1, transform: "scale(1.16,1.04)" }], t);
+      return ms;
+    },
     // One small sign of life: a blink, a glance, an ear flick or a tail wag.
     idle() {
       if (quiet() || !seen || host.dataset.act) return;
@@ -93,5 +123,4 @@ addEventListener("pointermove", e => {
     }
   });
 }, { passive: true });
-Jackal.pause = on => { paused = on; document.documentElement.classList.toggle("j-paused", on); if (on) pack.forEach(j => j.look(0, 0)); };
 }

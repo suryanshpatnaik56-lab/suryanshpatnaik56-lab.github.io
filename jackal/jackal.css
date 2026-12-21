@@ -1,7 +1,7 @@
 .jackal{--lx:0;--ly:0;display:block;cursor:pointer}
 .jackal svg{display:block;width:100%;height:auto;overflow:visible}
 .jackal g,.jackal ellipse{transform-box:view-box}
-.j-all{transform-origin:550px 985px}
+.j-all{transform-origin:550px 985px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .j-shadow{transform-origin:560px 986px}
 .j-body{transform-origin:550px 985px;animation:j-breathe 3.4s ease-in-out infinite}
 .j-tail{transform-origin:740px 865px}
@@ -25,7 +25,25 @@
 .jackal[data-act=think] .j-brows{opacity:1}
 .jackal[data-act=listen]{--tilt:6deg}
 .jackal[data-act=listen] .j-ear{transform:rotate(7deg) scaleY(1.05)}
-.j-off *,.j-paused .jackal *{animation-play-state:paused!important}
+.j-off *{animation-play-state:paused!important}
+/* The hunt. He stalks while a question is typed, pounces when it's asked, and comes up with the rule. */
+.j-grass{transform-origin:550px 994px;transform:translateY(170px);opacity:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.j-note{transform-origin:0 0;transform:translate(870px,905px);opacity:0}
+.j-run{transform-origin:0 0}
+.j-dust{transform-origin:550px 975px;opacity:0}
+.j-catch{opacity:0}
+.jackal[data-act=stalk] .j-grass{transform:none;opacity:1;animation:j-sway 1.1s ease-in-out infinite alternate}
+.jackal[data-act=stalk] .j-note{opacity:1;animation:j-peek 1.1s ease-in-out infinite alternate}
+.jackal[data-act=stalk] .j-all{transform:scale(1.04,.9)}
+.jackal[data-act=stalk] .j-head{transform:translateY(60px)}
+.jackal[data-act=stalk] .j-ear{transform:rotate(-20deg)}
+.jackal[data-act=stalk] .j-face{transform:translate(30px,14px)}
+.jackal[data-act=stalk] .j-tail{animation:j-wag .5s ease-in-out infinite alternate}
+.jackal[data-act=got] :is(.j-joy,.j-catch){opacity:1}
+.jackal[data-act=got] .j-eyes{opacity:0}
+.jackal[data-act=got] .j-tail{animation:j-wag .34s ease-in-out infinite alternate}
+@keyframes j-sway{from{transform:skewX(-2deg)}to{transform:skewX(3deg)}}
+@keyframes j-peek{from{transform:translate(885px,915px) rotate(5deg)}to{transform:translate(850px,885px) rotate(-5deg)}}
 @keyframes j-breathe{50%{transform:scale(1.008,1.018)}}
 @keyframes j-wag{from{transform:rotate(-6deg)}to{transform:rotate(15deg)}}
 @media(prefers-reduced-motion:reduce){.jackal *{animation:none!important;transition:none!important}}
